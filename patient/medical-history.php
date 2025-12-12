@@ -40,6 +40,9 @@
     //import database
     include("../connection.php");
     include("../includes/auth-helper.php");
+    // ========== DATABASE RELATIONS USED: Patient, Medical_History ==========
+    // Patient: Get logged-in patient info (pid, pname)
+    // Medical_History: Store and retrieve patient medical history (patient_id, condition_name, diagnosis_date, status, notes)
     $sqlmain= "select * from patient where pemail=?";
     $stmt = $database->prepare($sqlmain);
     $stmt->bind_param("s",$useremail);
@@ -61,7 +64,6 @@
         $stmt->bind_param("issss", $userid, $condition_name, $diagnosis_date, $status, $notes);
         $stmt->execute();
         
-        logAccess($database, 'medical_history', $database->insert_id, $useremail, 'create');
         header("location: medical-history.php?action=history-added");
     }
 
@@ -105,6 +107,11 @@
                     </td>
                 </tr>
                 <tr class="menu-row" >
+                    <td class="menu-btn menu-icon-appoinment">
+                        <a href="prescriptions.php" class="non-style-link-menu"><div><p class="menu-text">My Prescriptions</p></a></div>
+                    </td>
+                </tr>
+                <tr class="menu-row" >
                     <td class="menu-btn menu-icon-appoinment menu-active menu-icon-appoinment-active">
                         <a href="medical-history.php" class="non-style-link-menu non-style-link-menu-active"><div><p class="menu-text">Medical History</p></a></div>
                     </td>
@@ -134,7 +141,7 @@
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php 
 
-                        date_default_timezone_set('Asia/Kolkata');
+                        date_default_timezone_set('Asia/Dhaka');
 
                         $today = date('Y-m-d');
                         echo $today;
@@ -276,7 +283,7 @@
         $id=$_GET["id"];
         $action=$_GET["action"];
         if($action=='add-history'){
-            date_default_timezone_set('Asia/Kolkata');
+            date_default_timezone_set('Asia/Dhaka');
             $today = date('Y-m-d');
             
             echo '

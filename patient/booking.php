@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
-        
     <title>Sessions</title>
     <style>
-        .popup{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-        .sub-table{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-</style>
+        .popup{animation: transitionIn-Y-bottom 0.5s;}
+        .sub-table{animation: transitionIn-Y-bottom 0.5s;}
+    </style>
 </head>
 <body>
     <?php
@@ -55,19 +52,16 @@
     
 
 
-    date_default_timezone_set('Asia/Kolkata');
-
+    date_default_timezone_set('Asia/Dhaka');
     $today = date('Y-m-d');
-
-
- //echo $userid;
- ?>
+    ?>
+    <!-- ========== PATIENT DASHBOARD & FEATURES - APPOINTMENT BOOKING SYSTEM SECTION START ========== -->
  <div class="container">
      <div class="menu">
-     <table class="menu-container" border="0">
+     <table class="menu-container" >
              <tr>
                  <td style="padding:10px" colspan="2">
-                     <table border="0" class="profile-container">
+                     <table  class="profile-container">
                          <tr>
                              <td width="30%" style="padding-left:20px" >
                                  <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
@@ -107,6 +101,11 @@
                     </td>
                 </tr>
                 <tr class="menu-row" >
+                    <td class="menu-btn menu-icon-appoinment">
+                        <a href="prescriptions.php" class="non-style-link-menu"><div><p class="menu-text">My Prescriptions</p></a></div>
+                    </td>
+                </tr>
+                <tr class="menu-row" >
                     <td class="menu-btn menu-icon-settings">
                         <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></a></div>
                     </td>
@@ -115,89 +114,43 @@
             </table>
         </div>
         
+        <!-- ========== APPOINTMENT BOOKING HEADER SECTION START ========== -->
         <div class="dash-body">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
-                <tr >
-                    <td width="13%" >
-                    <a href="schedule.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
-                    </td>
-                    <td >
-                            <form action="schedule.php" method="post" class="header-search">
-
-                                        <input type="search" name="search" class="input-text header-searchbar" placeholder="Search Doctor name or Email or Date (YYYY-MM-DD)" list="doctors" >&nbsp;&nbsp;
-                                        
-                                        <?php
-                                            echo '<datalist id="doctors">';
-                                            $list11 = $database->query("select DISTINCT * from  doctor;");
-                                            $list12 = $database->query("select DISTINCT * from  schedule GROUP BY title;");
-                                            
-
-                                            
-
-
-                                            for ($y=0;$y<$list11->num_rows;$y++){
-                                                $row00=$list11->fetch_assoc();
-                                                $d=$row00["docname"];
-                                               
-                                                echo "<option value='$d'><br/>";
-                                               
-                                            };
-
-
-                                            for ($y=0;$y<$list12->num_rows;$y++){
-                                                $row00=$list12->fetch_assoc();
-                                                $d=$row00["title"];
-                                               
-                                                echo "<option value='$d'><br/>";
-                                                                                         };
-
-                                        echo ' </datalist>';
-            ?>
-                                        
-                                
-                                        <input type="Submit" value="Search" class="login-btn btn-primary btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
-                                        </form>
-                    </td>
-                    <td width="15%">
-                        <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Today's Date
-                        </p>
-                        <p class="heading-sub12" style="padding: 0;margin: 0;">
-                            <?php 
-
-                                
-                                echo $today;
-
-                                
-
-                        ?>
-                        </p>
-                    </td>
-                    <td width="10%">
-                        <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
-                    </td>
-
-
-                </tr>
-                
-                
-                <tr>
-                    <td colspan="4" style="padding-top:10px;width: 100%;" >
-                        <!-- <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49);font-weight:400;">Scheduled Sessions / Booking / <b>Review Booking</b></p> -->
-                        
-                    </td>
-                    
-                </tr>
-                
-                
-                
-                <tr>
-                   <td colspan="4">
-                       <center>
-                        <div class="abc scroll">
-                        <table width="100%" class="sub-table scrolldown" border="0" style="padding: 50px;border:none">
-                            
-                        <tbody>
+            <div class="container-fluid mt-3">
+                <div class="row mb-3 align-items-center">
+                    <div class="col-auto">
+                        <a href="schedule.php" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Back</a>
+                    </div>
+                    <div class="col">
+                        <form action="schedule.php" method="post" class="d-flex gap-2">
+                            <input type="search" name="search" class="form-control" placeholder="Search Doctor name or Email or Date (YYYY-MM-DD)" list="doctors">
+                            <?php
+                            echo '<datalist id="doctors">';
+                            $list11 = $database->query("select DISTINCT * from doctor;");
+                            $list12 = $database->query("select DISTINCT * from schedule GROUP BY title;");
+                            for ($y=0;$y<$list11->num_rows;$y++){
+                                $row00=$list11->fetch_assoc();
+                                echo "<option value='".$row00["docname"]."'>";
+                            }
+                            for ($y=0;$y<$list12->num_rows;$y++){
+                                $row00=$list12->fetch_assoc();
+                                echo "<option value='".$row00["title"]."'>";
+                            }
+                            echo '</datalist>';
+                            ?>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </form>
+                    </div>
+                    <div class="col-auto text-end">
+                        <small class="text-muted d-block">Today's Date</small>
+                        <strong><?php echo $today; ?></strong>
+                    </div>
+                    <div class="col-auto">
+                        <img src="../img/calendar.svg" width="30" alt="calendar">
+                    </div>
+                </div>
+                <!-- ========== APPOINTMENT BOOKING HEADER SECTION END ========== -->
+                <div class="row">
                         
                             <?php
                             
@@ -257,7 +210,7 @@
                                                             Session Title: '.$title.'<br>
                                                             Session Scheduled Date: '.$scheduledate.'<br>
                                                             Session Starts : '.$scheduletime.'<br>
-                                                            Channeling fee : <b>LKR.2 000.00</b>
+                                                            Channeling fee : <b>৳ 2,000.00</b>
 
                                                         </div>
                                                         <br>

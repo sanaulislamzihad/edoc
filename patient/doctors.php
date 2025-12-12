@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
-        
     <title>Doctors</title>
     <style>
-        .popup{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-        .sub-table{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-</style>
+        .popup{animation: transitionIn-Y-bottom 0.5s;}
+        .sub-table{animation: transitionIn-Y-bottom 0.5s;}
+    </style>
 </head>
 <body>
     <?php
@@ -39,12 +36,16 @@
 
     //import database
     include("../connection.php");
+    // ========== DATABASE RELATIONS USED: Patient, Doctor, Specialties ==========
+    // Patient: Get logged-in patient info
+    // Doctor: Search and display all doctors with their details
+    // Specialties: Join to display doctor specialties (id, sname)
     $userrow = $database->query("select * from patient where pemail='$useremail'");
     $userfetch=$userrow->fetch_assoc();
     $userid= $userfetch["pid"];
     $username=$userfetch["pname"];
-
     ?>
+    <!-- ========== PATIENT DASHBOARD & FEATURES - DOCTOR SEARCH SECTION START ========== -->
     <div class="container">
         <div class="menu">
             <table class="menu-container" border="0">
@@ -88,6 +89,11 @@
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-appoinment">
                         <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">My Bookings</p></a></div>
+                    </td>
+                </tr>
+                <tr class="menu-row" >
+                    <td class="menu-btn menu-icon-appoinment">
+                        <a href="prescriptions.php" class="non-style-link-menu"><div><p class="menu-text">My Prescriptions</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row" >
@@ -137,7 +143,7 @@
                         </p>
                         <p class="heading-sub12" style="padding: 0;margin: 0;">
                             <?php 
-                        date_default_timezone_set('Asia/Kolkata');
+                        date_default_timezone_set('Asia/Dhaka');
 
                         $date = date('Y-m-d');
                         echo $date;
@@ -631,5 +637,7 @@
 ?>
 </div>
 
+    <!-- ========== PATIENT DASHBOARD & FEATURES - DOCTOR SEARCH SECTION END ========== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -4,24 +4,17 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
-        
     <title>Dashboard</title>
     <style>
-        .dashbord-tables{
-            animation: transitionIn-Y-over 0.5s;
-        }
-        .filter-container{
-            animation: transitionIn-Y-bottom  0.5s;
-        }
-        .sub-table,.anime{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
+        .dashbord-tables{animation: transitionIn-Y-over 0.5s;}
+        .filter-container{animation: transitionIn-Y-bottom 0.5s;}
+        .sub-table,.anime{animation: transitionIn-Y-bottom 0.5s;}
     </style>
-    
-    
 </head>
 <body>
     <?php
@@ -56,10 +49,8 @@
     $username=$userfetch["pname"];
 
 
-    //echo $userid;
-    //echo $username;
-    
     ?>
+    <!-- ========== PATIENT DASHBOARD SECTION START ========== -->
     <div class="container">
         <div class="menu">
             <table class="menu-container" border="0">
@@ -105,6 +96,11 @@
                     </td>
                 </tr>
                 <tr class="menu-row" >
+                    <td class="menu-btn menu-icon-appoinment">
+                        <a href="prescriptions.php" class="non-style-link-menu"><div><p class="menu-text">My Prescriptions</p></a></div>
+                    </td>
+                </tr>
+                <tr class="menu-row" >
                     <td class="menu-btn menu-icon-settings">
                         <a href="settings.php" class="non-style-link-menu"><div><p class="menu-text">Settings</p></a></div>
                     </td>
@@ -112,93 +108,61 @@
                 
             </table>
         </div>
-        <div class="dash-body" style="margin-top: 15px">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;" >
-                        
-                        <tr >
-                            
-                            <td colspan="1" class="nav-bar" >
-                            <p style="font-size: 23px;padding-left:12px;font-weight: 600;margin-left:20px;">Home</p>
-                          
-                            </td>
-                            <td width="25%">
-
-                            </td>
-                            <td width="15%">
-                                <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                                    Today's Date
+        <!-- ========== DASHBOARD HEADER SECTION START ========== -->
+        <div class="dash-body mt-3">
+            <div class="container-fluid">
+                <div class="row mb-3">
+                    <div class="col">
+                        <h4 class="mb-0">Home</h4>
+                    </div>
+                    <div class="col-auto text-end">
+                        <small class="text-muted d-block">Today's Date</small>
+                        <strong><?php 
+                            date_default_timezone_set('Asia/Dhaka');
+                            $today = date('Y-m-d');
+                            echo $today;
+                            $patientrow = $database->query("select * from patient;");
+                            $doctorrow = $database->query("select * from doctor;");
+                            $appointmentrow = $database->query("select * from appointment where appodate>='$today';");
+                            $schedulerow = $database->query("select * from schedule where scheduledate='$today';");
+                        ?></strong>
+                    </div>
+                    <div class="col-auto">
+                        <img src="../img/calendar.svg" width="30" alt="calendar">
+                    </div>
+                </div>
+                <!-- ========== DASHBOARD HEADER SECTION END ========== -->
+                <!-- ========== WELCOME & DOCTOR SEARCH SECTION START ========== -->
+                <div class="row mb-4">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3>Welcome!</h3>
+                                <h1><?php echo $username; ?>.</h1>
+                                <p>Haven't any idea about doctors? No problem, let's jump to 
+                                    <a href="doctors.php" class="text-decoration-none fw-bold">"All Doctors"</a> section or 
+                                    <a href="schedule.php" class="text-decoration-none fw-bold">"Sessions"</a><br>
+                                    Track your past and future appointments history.<br>Also find out the expected arrival time of your doctor or medical consultant.
                                 </p>
-                                <p class="heading-sub12" style="padding: 0;margin: 0;">
-                                    <?php 
-                                date_default_timezone_set('Asia/Kolkata');
-        
-                                $today = date('Y-m-d');
-                                echo $today;
-
-
-                                $patientrow = $database->query("select  * from  patient;");
-                                $doctorrow = $database->query("select  * from  doctor;");
-                                $appointmentrow = $database->query("select  * from  appointment where appodate>='$today';");
-                                $schedulerow = $database->query("select  * from  schedule where scheduledate='$today';");
-
-
-                                ?>
-                                </p>
-                            </td>
-                            <td width="10%">
-                                <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
-                            </td>
-        
-        
-                        </tr>
-                <tr>
-                    <td colspan="4" >
-                        
-                    <center>
-                    <table class="filter-container doctor-header patient-header" style="border: none;width:95%" border="0" >
-                    <tr>
-                        <td >
-                            <h3>Welcome!</h3>
-                            <h1><?php echo $username  ?>.</h1>
-                            <p>Haven't any idea about doctors? no problem let's jumping to 
-                                <a href="doctors.php" class="non-style-link"><b>"All Doctors"</b></a> section or 
-                                <a href="schedule.php" class="non-style-link"><b>"Sessions"</b> </a><br>
-                                Track your past and future appointments history.<br>Also find out the expected arrival time of your doctor or medical consultant.<br><br>
-                            </p>
-                            
-                            <h3>Channel a Doctor Here</h3>
-                            <form action="schedule.php" method="post" style="display: flex">
-
-                                <input type="search" name="search" class="input-text " placeholder="Search Doctor and We will Find The Session Available" list="doctors" style="width:45%;">&nbsp;&nbsp;
-                                
-                                <?php
-                                    echo '<datalist id="doctors">';
-                                    $list11 = $database->query("select  docname,docemail from  doctor;");
-    
-                                    for ($y=0;$y<$list11->num_rows;$y++){
-                                        $row00=$list11->fetch_assoc();
-                                        $d=$row00["docname"];
-                                        
-                                        echo "<option value='$d'><br/>";
-                                        
-                                    };
-    
-                                echo ' </datalist>';
-    ?>
-                                
-                           
-                                <input type="Submit" value="Search" class="login-btn btn-primary btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
-                            
-                            <br>
-                            <br>
-                            
-                        </td>
-                    </tr>
-                    </table>
-                    </center>
-                    
-                </td>
-                </tr>
+                                <h5 class="mt-3">Channel a Doctor Here</h5>
+                                <form action="schedule.php" method="post" class="d-flex gap-2">
+                                    <input type="search" name="search" class="form-control" placeholder="Search Doctor and We will Find The Session Available" list="doctors">
+                                    <?php
+                                        echo '<datalist id="doctors">';
+                                        $list11 = $database->query("select docname,docemail from doctor;");
+                                        for ($y=0;$y<$list11->num_rows;$y++){
+                                            $row00=$list11->fetch_assoc();
+                                            echo "<option value='".$row00["docname"]."'>";
+                                        }
+                                        echo '</datalist>';
+                                    ?>
+                                    <button type="submit" class="btn btn-primary">Search</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ========== WELCOME & DOCTOR SEARCH SECTION END ========== -->
                 <tr>
                     <td colspan="4">
                         <table border="0" width="100%"">
@@ -400,7 +364,7 @@
             </table>
         </div>
     </div>
-
-
+    <!-- ========== PATIENT DASHBOARD SECTION END ========== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

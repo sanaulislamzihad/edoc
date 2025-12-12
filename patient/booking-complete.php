@@ -1,8 +1,11 @@
 <?php
-
-    //learn from w3schools.com
-
-    session_start();
+// ========== PATIENT DASHBOARD & FEATURES - APPOINTMENT BOOKING SYSTEM SECTION START ==========
+// ========== DATABASE RELATIONS USED: Patient, Appointment, Schedule ==========
+// Patient: Get patient ID from session email
+// Schedule: Check schedule availability and max patients
+// Appointment: Insert new appointment record (pid, apponum, scheduleid, appodate, status)
+// This file handles appointment booking completion
+session_start();
 
     if(isset($_SESSION["user"])){
         if(($_SESSION["user"])=="" or $_SESSION['usertype']!='p'){
@@ -54,4 +57,5 @@
 
         }
     }
- ?>
+// ========== PATIENT DASHBOARD & FEATURES - APPOINTMENT BOOKING SYSTEM SECTION END ==========
+?>

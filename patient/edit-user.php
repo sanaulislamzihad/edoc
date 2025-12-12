@@ -1,12 +1,11 @@
-
-    <?php
-    
-    
-
-    //import database
-    include("../connection.php");
-
-
+<?php
+// ========== PATIENT DASHBOARD & FEATURES - PATIENT SETTINGS SECTION START ==========
+// This file handles patient account information updates
+// Processes form data to update patient profile, email, password, and other details
+include("../connection.php");
+// ========== DATABASE RELATIONS USED: WebUser, Patient ==========
+// WebUser: Check email uniqueness, update email if changed
+// Patient: Update patient profile (pemail, pname, ppassword, pnic, ptel, paddress, allergies)
 
     if($_POST){
         //print_r($_POST);
@@ -71,10 +70,9 @@
     }
     
 
-    header("location: settings.php?action=edit&error=".$error."&id=".$id);
-    ?>
-    
-   
+header("location: settings.php?action=edit&error=".$error."&id=".$id);
+// ========== PATIENT DASHBOARD & FEATURES - PATIENT SETTINGS SECTION END ==========
+?>
 
 </body>
 </html>

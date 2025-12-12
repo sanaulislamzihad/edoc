@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- START HERE: Bootstrap CDN Links Section -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- END HERE: Bootstrap CDN Links Section -->
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
@@ -108,133 +112,77 @@
                 
             </table>
         </div>
-        <div class="dash-body" style="margin-top: 15px">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;" >
-                        
-                        <tr >
-                            
-                        <td width="13%" >
-                    <a href="settings.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
-                    </td>
-                    <td>
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Settings</p>
-                                           
-                    </td>
-                    
-                            <td width="15%">
-                                <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                                    Today's Date
-                                </p>
-                                <p class="heading-sub12" style="padding: 0;margin: 0;">
-                                    <?php 
-                                date_default_timezone_set('Asia/Kolkata');
-        
-                                $today = date('Y-m-d');
-                                echo $today;
-
-
-                                $patientrow = $database->query("select  * from  patient;");
-                                $doctorrow = $database->query("select  * from  doctor;");
-                                $appointmentrow = $database->query("select  * from  appointment where appodate>='$today';");
-                                $schedulerow = $database->query("select  * from  schedule where scheduledate='$today';");
-
-
-                                ?>
-                                </p>
-                            </td>
-                            <td width="10%">
-                                <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
-                            </td>
-        
-        
-                        </tr>
-                <tr>
-                    <td colspan="4">
-                        
-                        <center>
-                        <table class="filter-container" style="border: none;" border="0">
-                            <tr>
-                                <td colspan="4">
-                                    <p style="font-size: 20px">&nbsp;</p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="width: 25%;">
-                                    <a href="?action=edit&id=<?php echo $userid ?>&error=0" class="non-style-link">
-                                    <div  class="dashboard-items setting-tabs"  style="padding:20px;margin:auto;width:95%;display: flex">
-                                        <div class="btn-icon-back dashboard-icons-setting" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
-                                        <div>
-                                                <div class="h1-dashboard">
-                                                    Account Settings  &nbsp;
-
-                                                </div><br>
-                                                <div class="h3-dashboard" style="font-size: 15px;">
-                                                    Edit your Account Details & Change Password
-                                                </div>
-                                        </div>
-                                                
+        <!-- START HERE: Bootstrap Layout Section - Header -->
+        <div class="dash-body">
+            <div class="container-fluid mt-3">
+                <div class="row mb-3 align-items-center">
+                    <div class="col-auto">
+                        <a href="settings.php" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Back</a>
+                    </div>
+                    <div class="col">
+                        <h5 class="mb-0">Settings</h5>
+                    </div>
+                    <div class="col-auto text-end">
+                        <small class="text-muted d-block">Today's Date</small>
+                        <strong><?php 
+                            date_default_timezone_set('Asia/Dhaka');
+                            $today = date('Y-m-d');
+                            echo $today;
+                            $patientrow = $database->query("select  * from  patient;");
+                            $doctorrow = $database->query("select  * from  doctor;");
+                            $appointmentrow = $database->query("select  * from  appointment where appodate>='$today';");
+                            $schedulerow = $database->query("select  * from  schedule where scheduledate='$today';");
+                        ?></strong>
+                    </div>
+                    <div class="col-auto">
+                        <img src="../img/calendar.svg" width="30" alt="calendar">
+                    </div>
+                </div>
+        <!-- END HERE: Bootstrap Layout Section - Header -->
+                <!-- START HERE: Bootstrap Cards Section - Settings Options -->
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a href="?action=edit&id=<?php echo $userid ?>&error=0" class="text-decoration-none">
+                            <div class="card dashboard-items setting-tabs h-100">
+                                <div class="card-body d-flex align-items-center">
+                                    <div class="btn-icon-back dashboard-icons-setting me-3" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
+                                    <div>
+                                        <h5 class="mb-1">Account Settings</h5>
+                                        <p class="mb-0 text-muted small">Edit your Account Details & Change Password</p>
                                     </div>
-                                    </a>
-                                </td>
-                                
-                                
-                            </tr>
-                            <tr>
-                                <td colspan="4">
-                                    <p style="font-size: 5px">&nbsp;</p>
-                                </td>
-                            </tr>
-                            <tr>
-                            <td style="width: 25%;">
-                                    <a href="?action=view&id=<?php echo $userid ?>" class="non-style-link">
-                                    <div  class="dashboard-items setting-tabs"  style="padding:20px;margin:auto;width:95%;display: flex;">
-                                        <div class="btn-icon-back dashboard-icons-setting " style="background-image: url('../img/icons/view-iceblue.svg');"></div>
-                                        <div>
-                                                <div class="h1-dashboard" >
-                                                    View Account Details
-                                                    
-                                                </div><br>
-                                                <div class="h3-dashboard"  style="font-size: 15px;">
-                                                    View Personal information About Your Account
-                                                </div>
-                                        </div>
-                                                
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="?action=view&id=<?php echo $userid ?>" class="text-decoration-none">
+                            <div class="card dashboard-items setting-tabs h-100">
+                                <div class="card-body d-flex align-items-center">
+                                    <div class="btn-icon-back dashboard-icons-setting me-3" style="background-image: url('../img/icons/view-iceblue.svg');"></div>
+                                    <div>
+                                        <h5 class="mb-1">View Account Details</h5>
+                                        <p class="mb-0 text-muted small">View Personal information About Your Account</p>
                                     </div>
-                                    </a>
-                                </td>
-                                
-                            </tr>
-                            <tr>
-                                <td colspan="4">
-                                    <p style="font-size: 5px">&nbsp;</p>
-                                </td>
-                            </tr>
-                            <tr>
-                            <td style="width: 25%;">
-                                    <a href="?action=drop&id=<?php echo $userid.'&name='.$username ?>" class="non-style-link">
-                                    <div  class="dashboard-items setting-tabs"  style="padding:20px;margin:auto;width:95%;display: flex;">
-                                        <div class="btn-icon-back dashboard-icons-setting" style="background-image: url('../img/icons/patients-hover.svg');"></div>
-                                        <div>
-                                                <div class="h1-dashboard" style="color: #ff5050;">
-                                                    Delete Account
-                                                    
-                                                </div><br>
-                                                <div class="h3-dashboard"  style="font-size: 15px;">
-                                                    Will Permanently Remove your Account
-                                                </div>
-                                        </div>
-                                                
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-4">
+                        <a href="?action=drop&id=<?php echo $userid.'&name='.$username ?>" class="text-decoration-none">
+                            <div class="card dashboard-items setting-tabs h-100">
+                                <div class="card-body d-flex align-items-center">
+                                    <div class="btn-icon-back dashboard-icons-setting me-3" style="background-image: url('../img/icons/patients-hover.svg');"></div>
+                                    <div>
+                                        <h5 class="mb-1 text-danger">Delete Account</h5>
+                                        <p class="mb-0 text-muted small">Will Permanently Remove your Account</p>
                                     </div>
-                                    </a>
-                                </td>
-                                
-                            </tr>
-                        </table>
-                    </center>
-                    </td>
-                </tr>
-            
-            </table>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- END HERE: Bootstrap Cards Section - Settings Options -->
+            </div>
         </div>
     </div>
     <?php 
@@ -254,11 +202,12 @@
                             You want to delete this record<br>('.substr($nameget,0,40).').
                             
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        <a href="delete-doctor.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"<font class="tn-in-text">&nbsp;Yes&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
-                        <a href="settings.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;No&nbsp;&nbsp;</font></button></a>
-
+                        <!-- START HERE: Bootstrap Button Group - Delete Confirmation -->
+                        <div class="d-flex justify-content-center gap-2">
+                        <a href="delete-doctor.php?id='.$id.'" class="btn btn-primary">Yes</a>
+                        <a href="settings.php" class="btn btn-secondary">No</a>
                         </div>
+                        <!-- END HERE: Bootstrap Button Group - Delete Confirmation -->
                     </center>
             </div>
             </div>
@@ -278,88 +227,42 @@
             $tele=$row['doctel'];
             echo '
             <div id="popup1" class="overlay">
-                    <div class="popup">
+                    <div class="popup" style="max-height: 90vh; overflow-y: auto;">
                     <center>
                         <h2></h2>
                         <a class="close" href="settings.php">&times;</a>
-                        <div class="content">
+                        <div class="content" style="padding: 20px;">
                             eDoc Web App<br>
                             
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
-                        
-                            <tr>
-                                <td>
-                                    <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">View Details.</p><br><br>
-                                </td>
-                            </tr>
-                            
-                            <tr>
-                                
-                                <td class="label-td" colspan="2">
-                                    <label for="name" class="form-label">Name: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    '.$name.'<br><br>
-                                </td>
-                                
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="Email" class="form-label">Email: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                '.$email.'<br><br>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="nic" class="form-label">NIC: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                '.$nic.'<br><br>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="Tele" class="form-label">Telephone: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                '.$tele.'<br><br>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="spec" class="form-label">Specialties: </label>
-                                    
-                                </td>
-                            </tr>
-                            <tr>
-                            <td class="label-td" colspan="2">
-                            '.$spcil_name.'<br><br>
-                            </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2">
-                                    <a href="settings.php"><input type="button" value="OK" class="login-btn btn-primary-soft btn" ></a>
-                                
-                                    
-                                </td>
-                
-                            </tr>
-                           
-
-                        </table>
+                        <!-- START HERE: Bootstrap Card Section - View Details Popup with Scrollbar -->
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-4">View Details</h5>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Name:</label>
+                                    <p class="mb-0">'.$name.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Email:</label>
+                                    <p class="mb-0">'.$email.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">NIC:</label>
+                                    <p class="mb-0">'.$nic.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Telephone:</label>
+                                    <p class="mb-0">'.$tele.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Specialties:</label>
+                                    <p class="mb-0">'.$spcil_name.'</p>
+                                </div>
+                                <a href="settings.php" class="btn btn-primary">OK</a>
+                            </div>
                         </div>
+                        <!-- END HERE: Bootstrap Card Section - View Details Popup with Scrollbar -->
                     </center>
                     <br><br>
             </div>
@@ -396,127 +299,59 @@
                             <center>
                             
                                 <a class="close" href="settings.php">&times;</a> 
-                                <div style="display: flex;justify-content: center;">
-                                <div class="abc">
-                                <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
-                                <tr>
-                                        <td class="label-td" colspan="2">'.
-                                            $errorlist[$error_1]
-                                        .'</td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Edit Doctor Details.</p>
-                                        Doctor ID : '.$id.' (Auto Generated)<br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <form action="edit-doc.php" method="POST" class="add-new-form">
-                                            <label for="Email" class="form-label">Email: </label>
+                                <!-- START HERE: Bootstrap Card Form Section - Edit Doctor Settings -->
+                                <div class="card">
+                                    <div class="card-body">
+                                        '.$errorlist[$error_1].'
+                                        <h5 class="card-title mb-4">Edit Doctor Details</h5>
+                                        <p class="text-muted">Doctor ID: '.$id.' (Auto Generated)</p>
+                                        <form action="edit-doc.php" method="POST">
                                             <input type="hidden" value="'.$id.'" name="id00">
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                        <input type="hidden" name="oldemail" value="'.$email.'" >
-                                        <input type="email" name="email" class="input-text" placeholder="Email Address" value="'.$email.'" required><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        
-                                        <td class="label-td" colspan="2">
-                                            <label for="name" class="form-label">Name: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="text" name="name" class="input-text" placeholder="Doctor Name" value="'.$name.'" required><br>
-                                        </td>
-                                        
-                                    </tr>
-                                    
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="nic" class="form-label">NIC: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="text" name="nic" class="input-text" placeholder="NIC Number" value="'.$nic.'" required><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="Tele" class="form-label">Telephone: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="tel" name="Tele" class="input-text" placeholder="Telephone Number" value="'.$tele.'" required><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="spec" class="form-label">Choose specialties: (Current'.$spcil_name.')</label>
-                                            
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <select name="spec" id="" class="box">';
+                                            <input type="hidden" name="oldemail" value="'.$email.'">
+                                            <div class="mb-3">
+                                                <label for="Email" class="form-label">Email</label>
+                                                <input type="email" name="email" class="form-control" placeholder="Email Address" value="'.$email.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="name" class="form-label">Name</label>
+                                                <input type="text" name="name" class="form-control" placeholder="Doctor Name" value="'.$name.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="nic" class="form-label">NIC</label>
+                                                <input type="text" name="nic" class="form-control" placeholder="NIC Number" value="'.$nic.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="Tele" class="form-label">Telephone</label>
+                                                <input type="tel" name="Tele" class="form-control" placeholder="Telephone Number" value="'.$tele.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="spec" class="form-label">Choose specialties (Current: '.$spcil_name.')</label>
+                                                <select name="spec" class="form-select">';
                                                 
-                
-                                                $list11 = $database->query("select  * from  specialties;");
-                
+                                                $list11 = $database->query("select * from specialties;");
                                                 for ($y=0;$y<$list11->num_rows;$y++){
                                                     $row00=$list11->fetch_assoc();
-                                                    $sn=$row00["sname"];
-                                                    $id00=$row00["id"];
-                                                    echo "<option value=".$id00.">$sn</option><br/>";
-                                                };
-                
-                
-                
+                                                    echo "<option value=".$row00["id"].">".$row00["sname"]."</option>";
+                                                }
                                                 
-                                echo     '       </select><br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="password" class="form-label">Password: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="password" name="password" class="input-text" placeholder="Defind a Password" required><br>
-                                        </td>
-                                    </tr><tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="cpassword" class="form-label">Conform Password: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="password" name="cpassword" class="input-text" placeholder="Conform Password" required><br>
-                                        </td>
-                                    </tr>
-                                    
-                        
-                                    <tr>
-                                        <td colspan="2">
-                                            <input type="reset" value="Reset" class="login-btn btn-primary-soft btn" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                        
-                                            <input type="submit" value="Save" class="login-btn btn-primary btn">
-                                        </td>
-                        
-                                    </tr>
-                                
-                                    </form>
-                                    </tr>
-                                </table>
+                                echo     '       </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="password" class="form-label">Password</label>
+                                                <input type="password" name="password" class="form-control" placeholder="Define a Password" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="cpassword" class="form-label">Confirm Password</label>
+                                                <input type="password" name="cpassword" class="form-control" placeholder="Confirm Password" required>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <input type="reset" value="Reset" class="btn btn-secondary">
+                                                <input type="submit" value="Save" class="btn btn-primary">
+                                            </div>
+                                        </form>
+                                    </div>
                                 </div>
-                                </div>
+                                <!-- END HERE: Bootstrap Card Form Section - Edit Doctor Settings -->
                             </center>
                             <br><br>
                     </div>
@@ -534,12 +369,12 @@
                                 If You change your email also Please logout and login again with your new email
                                 
                             </div>
-                            <div style="display: flex;justify-content: center;">
-                            
-                            <a href="settings.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;OK&nbsp;&nbsp;</font></button></a>
-                            <a href="../logout.php" class="non-style-link"><button  class="btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;Log out&nbsp;&nbsp;</font></button></a>
-
+                            <!-- START HERE: Bootstrap Button Group - Edit Success -->
+                            <div class="d-flex justify-content-center gap-2">
+                            <a href="settings.php" class="btn btn-primary">OK</a>
+                            <a href="../logout.php" class="btn btn-outline-secondary">Log out</a>
                             </div>
+                            <!-- END HERE: Bootstrap Button Group - Edit Success -->
                             <br><br>
                         </center>
                 </div>
@@ -552,6 +387,8 @@
 
     }
         ?>
-
+<!-- START HERE: Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- END HERE: Bootstrap JS Bundle -->
 </body>
 </html>

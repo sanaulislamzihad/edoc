@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- START HERE: Bootstrap CDN Links Section -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- END HERE: Bootstrap CDN Links Section -->
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
@@ -98,86 +102,50 @@
                 
             </table>
         </div>
+        <!-- START HERE: Bootstrap Layout Section - Header -->
         <div class="dash-body">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
-                <tr >
-                    <td width="13%" >
-                    <a href="appointment.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
-                    </td>
-                    <td>
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">Appointment Manager</p>
-                                           
-                    </td>
-                    <td width="15%">
-                        <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Today's Date
-                        </p>
-                        <p class="heading-sub12" style="padding: 0;margin: 0;">
-                            <?php 
-
-                        date_default_timezone_set('Asia/Kolkata');
-
-                        $today = date('Y-m-d');
-                        echo $today;
-
-                        $list110 = $database->query("select * from schedule inner join appointment on schedule.scheduleid=appointment.scheduleid inner join patient on patient.pid=appointment.pid inner join doctor on schedule.docid=doctor.docid  where  doctor.docid=$userid ");
-
-                        ?>
-                        </p>
-                    </td>
-                    <td width="10%">
-                        <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
-                    </td>
-
-
-                </tr>
-               
-                <!-- <tr>
-                    <td colspan="4" >
-                        <div style="display: flex;margin-top: 40px;">
-                        <div class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49);margin-top: 5px;">Schedule a Session</div>
-                        <a href="?action=add-session&id=none&error=0" class="non-style-link"><button  class="login-btn btn-primary btn button-icon"  style="margin-left:25px;background-image: url('../img/icons/add.svg');">Add a Session</font></button>
-                        </a>
-                        </div>
-                    </td>
-                </tr> -->
-                <tr>
-                    <td colspan="4" style="padding-top:10px;width: 100%;" >
-                    
-                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">My Appointments (<?php echo $list110->num_rows; ?>)</p>
-                    </td>
-                    
-                </tr>
-                <tr>
-                    <td colspan="4" style="padding-top:0px;width: 100%;" >
-                        <center>
-                        <table class="filter-container" border="0" >
-                        <tr>
-                           <td width="10%">
-
-                           </td> 
-                        <td width="5%" style="text-align: center;">
-                        Date:
-                        </td>
-                        <td width="30%">
-                        <form action="" method="post">
-                            
-                            <input type="date" name="sheduledate" id="date" class="input-text filter-container-items" style="margin: 0;width: 95%;">
-
-                        </td>
-                        
-                    <td width="12%">
-                        <input type="submit"  name="filter" value=" Filter" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
+            <div class="container-fluid mt-3">
+                <div class="row mb-3 align-items-center">
+                    <div class="col-auto">
+                        <a href="appointment.php" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Back</a>
+                    </div>
+                    <div class="col">
+                        <h5 class="mb-0">Appointment Manager</h5>
+                    </div>
+                    <div class="col-auto text-end">
+                        <small class="text-muted d-block">Today's Date</small>
+                        <strong><?php 
+                            date_default_timezone_set('Asia/Dhaka');
+                            $today = date('Y-m-d');
+                            echo $today;
+                            $list110 = $database->query("select * from schedule inner join appointment on schedule.scheduleid=appointment.scheduleid inner join patient on patient.pid=appointment.pid inner join doctor on schedule.docid=doctor.docid  where  doctor.docid=$userid ");
+                        ?></strong>
+                    </div>
+                    <div class="col-auto">
+                        <img src="../img/calendar.svg" width="30" alt="calendar">
+                    </div>
+                </div>
+        <!-- END HERE: Bootstrap Layout Section - Header -->
+                <!-- START HERE: Bootstrap Filter Section - Date Filter -->
+                <div class="row mb-3">
+                    <div class="col">
+                        <h6>My Appointments (<?php echo $list110->num_rows; ?>)</h6>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <form action="" method="post" class="d-flex gap-2 align-items-end">
+                            <div class="flex-grow-1">
+                                <label class="form-label">Date:</label>
+                                <input type="date" name="sheduledate" id="date" class="form-control">
+                            </div>
+                            <div>
+                                <button type="submit" name="filter" class="btn btn-primary"><i class="bi bi-funnel"></i> Filter</button>
+                            </div>
                         </form>
-                    </td>
-
-                    </tr>
-                            </table>
-
-                        </center>
-                    </td>
-                    
-                </tr>
+                    </div>
+                </div>
+                <!-- END HERE: Bootstrap Filter Section - Date Filter -->
                 
                 <?php
 
@@ -203,49 +171,23 @@
 
 
                 ?>
-                  
-                <tr>
-                   <td colspan="4">
-                       <center>
-                        <div class="abc scroll">
-                        <table width="93%" class="sub-table scrolldown" border="0">
-                        <thead>
-                        <tr>
-                                <th class="table-headin">
-                                    Patient name
-                                </th>
-                                <th class="table-headin">
-                                    
-                                    Appointment number
-                                    
-                                </th>
-                               
-                                <th class="table-headin">
-                                    
-                                
-                                    Session Title
-                                    
-                                    </th>
-                                
-                                <th class="table-headin" >
-                                    
-                                    Session Date & Time
-                                    
-                                </th>
-                                
-                                <th class="table-headin">
-                                    
-                                    Appointment Date
-                                    
-                                </th>
-                                
-                                <th class="table-headin">
-                                    
-                                    Events
-                                    
-                                </tr>
-                        </thead>
-                        <tbody>
+                <!-- START HERE: Bootstrap Table Section - Appointments List -->
+                <div class="row">
+                    <div class="col">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Patient Name</th>
+                                        <th>Appointment Number</th>
+                                        <th>Session Title</th>
+                                        <th>Session Date & Time</th>
+                                        <th>Appointment Date</th>
+                                        <th>Events</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                <!-- END HERE: Bootstrap Table Section - Appointments List -->
                         
                             <?php
 
@@ -253,21 +195,11 @@
                                 $result= $database->query($sqlmain);
 
                                 if($result->num_rows==0){
-                                    echo '<tr>
-                                    <td colspan="7">
-                                    <br><br><br><br>
-                                    <center>
-                                    <img src="../img/notfound.svg" width="25%">
-                                    
-                                    <br>
-                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We  couldnt find anything related to your keywords !</p>
-                                    <a class="non-style-link" href="appointment.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Appointments &nbsp;</font></button>
-                                    </a>
-                                    </center>
-                                    <br><br><br><br>
-                                    </td>
-                                    </tr>';
-                                    
+                                    echo '<tr><td colspan="6" class="text-center py-5">
+                                        <img src="../img/notfound.svg" width="25%" class="mb-3"><br>
+                                        <p class="h5">We couldn\'t find anything related to your keywords!</p>
+                                        <a href="appointment.php" class="btn btn-primary mt-3">Show all Appointments</a>
+                                    </td></tr>';
                                 }
                                 else{
                                 for ( $x=0; $x<$result->num_rows;$x++){
@@ -281,35 +213,18 @@
                                     $pname=$row["pname"];
                                     $apponum=$row["apponum"];
                                     $appodate=$row["appodate"];
-                                    echo '<tr >
-                                        <td style="font-weight:600;"> &nbsp;'.
-                                        
-                                        substr($pname,0,25)
-                                        .'</td >
-                                        <td style="text-align:center;font-size:23px;font-weight:500; color: var(--btnnicetext);">
-                                        '.$apponum.'
-                                        
-                                        </td>
+                                    echo '<tr>
+                                        <td class="fw-bold">'.substr($pname,0,25).'</td>
+                                        <td class="text-center fs-5 fw-medium text-primary">'.$apponum.'</td>
+                                        <td>'.substr($title,0,15).'</td>
+                                        <td class="text-center">'.substr($scheduledate,0,10).' @'.substr($scheduletime,0,5).'</td>
+                                        <td class="text-center">'.$appodate.'</td>
                                         <td>
-                                        '.substr($title,0,15).'
-                                        </td>
-                                        <td style="text-align:center;;">
-                                            '.substr($scheduledate,0,10).' @'.substr($scheduletime,0,5).'
-                                        </td>
-                                        
-                                        <td style="text-align:center;">
-                                            '.$appodate.'
-                                        </td>
-
-                                        <td>
-                                        <div style="display:flex;justify-content: center;">
-                                        
-                                        <a href="?action=create-prescription&appointment_id='.$appoid.'&patient_id='.$row["pid"].'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Prescription</font></button></a>
-                                       &nbsp;&nbsp;&nbsp;
-                                       <a href="?action=create-summary&appointment_id='.$appoid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Summary</font></button></a>
-                                       &nbsp;&nbsp;&nbsp;
-                                       <a href="?action=drop&id='.$appoid.'&name='.$pname.'&session='.$title.'&apponum='.$apponum.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Cancel</font></button></a>
-                                       &nbsp;&nbsp;&nbsp;</div>
+                                            <div class="btn-group">
+                                                <a href="?action=create-prescription&appointment_id='.$appoid.'&patient_id='.$row["pid"].'" class="btn btn-sm btn-outline-primary">Prescription</a>
+                                                <a href="?action=create-summary&appointment_id='.$appoid.'" class="btn btn-sm btn-outline-info">Summary</a>
+                                                <a href="?action=drop&id='.$appoid.'&name='.$pname.'&session='.$title.'&apponum='.$apponum.'" class="btn btn-sm btn-outline-danger">Cancel</a>
+                                            </div>
                                         </td>
                                     </tr>';
                                     
@@ -317,18 +232,12 @@
                             }
                                  
                             ?>
- 
-                            </tbody>
-
-                        </table>
+                                </tbody>
+                            </table>
                         </div>
-                        </center>
-                   </td> 
-                </tr>
-                       
-                        
-                        
-            </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <?php
@@ -461,10 +370,8 @@
                         '.substr($titleget,0,40).' was scheduled.<br><br>
                             
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        
-                        <a href="schedule.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;OK&nbsp;&nbsp;</font></button></a>
-                        <br><br><br><br>
+                        <div class="d-flex justify-content-center">
+                        <a href="schedule.php" class="btn btn-primary">OK</a>
                         </div>
                     </center>
             </div>
@@ -475,6 +382,7 @@
             $session=$_GET["session"];
             $apponum=$_GET["apponum"];
             echo '
+            <!-- START HERE: Bootstrap Popup Section - Delete Confirmation -->
             <div id="popup1" class="overlay">
                     <div class="popup">
                     <center>
@@ -486,14 +394,14 @@
                             Appointment number &nbsp; : <b>'.substr($apponum,0,40).'</b><br><br>
                             
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        <a href="delete-appointment.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"<font class="tn-in-text">&nbsp;Yes&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
-                        <a href="appointment.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;No&nbsp;&nbsp;</font></button></a>
-
+                        <div class="d-flex justify-content-center gap-2">
+                        <a href="delete-appointment.php?id='.$id.'" class="btn btn-primary">Yes</a>
+                        <a href="appointment.php" class="btn btn-secondary">No</a>
                         </div>
                     </center>
             </div>
             </div>
+            <!-- END HERE: Bootstrap Popup Section - Delete Confirmation -->
             '; 
         }elseif($action=='view'){
             $sqlmain= "select * from doctor where docid='$id'";
@@ -510,14 +418,15 @@
             $tele=$row['doctel'];
             echo '
             <div id="popup1" class="overlay">
-                    <div class="popup">
+                    <div class="popup" style="max-height: 90vh; overflow-y: auto;">
                     <center>
                         <h2></h2>
                         <a class="close" href="doctors.php">&times;</a>
-                        <div class="content">
+                        <div class="content" style="padding: 20px;">
                             eDoc Web App<br>
                             
                         </div>
+                        <!-- START HERE: Bootstrap View Details with Scrollbar -->
                         <div style="display: flex;justify-content: center;">
                         <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
                         
@@ -592,6 +501,7 @@
 
                         </table>
                         </div>
+                        <!-- END HERE: Bootstrap View Details with Scrollbar -->
                     </center>
                     <br><br>
             </div>
@@ -610,10 +520,11 @@
             // Get medicines list
             $medicines_list = $database->query("select * from medicines order by medicine_name");
             
-            date_default_timezone_set('Asia/Kolkata');
+            date_default_timezone_set('Asia/Dhaka');
             $today = date('Y-m-d');
             
             echo '
+            <!-- START HERE: Bootstrap Popup Section - Create Prescription -->
             <div id="popup1" class="overlay">
                     <div class="popup" style="max-height: 90vh; overflow-y: auto;">
                     <center>
@@ -624,111 +535,69 @@
                             <input type="hidden" name="appointment_id" value="'.$appointment_id.'">
                             <input type="hidden" name="patient_id" value="'.$patient_id.'">
                             
-                            <table width="90%" class="sub-table scrolldown add-doc-form-container" border="0">
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <label class="form-label">Patient: </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <b>'.$patient_name.'</b><br><br>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <label for="prescription_date" class="form-label">Prescription Date: </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <input type="date" name="prescription_date" class="input-text" value="'.$today.'" required><br><br>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <label for="diagnosis" class="form-label">Diagnosis: </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <textarea name="diagnosis" class="input-text" rows="3" placeholder="Enter diagnosis" required></textarea><br><br>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <label class="form-label">Medicines: </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td colspan="2">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-bold">Patient:</label>
+                                        <p class="mb-0"><strong>'.$patient_name.'</strong></p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="prescription_date" class="form-label">Prescription Date</label>
+                                        <input type="date" name="prescription_date" class="form-control" value="'.$today.'" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="diagnosis" class="form-label">Diagnosis</label>
+                                        <textarea name="diagnosis" class="form-control" rows="3" placeholder="Enter diagnosis" required></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Medicines</label>
                                         <div id="medicines-container">
-                                            <table width="100%" border="1" style="border-collapse: collapse; margin-bottom: 10px;">
-                                                <tr style="background-color: #f0f0f0;">
-                                                    <th style="padding: 10px;">Medicine</th>
-                                                    <th style="padding: 10px;">Dosage</th>
-                                                    <th style="padding: 10px;">Frequency</th>
-                                                    <th style="padding: 10px;">Duration</th>
-                                                    <th style="padding: 10px;">Instructions</th>
-                                                </tr>
-                                                <tr>
-                                                    <td style="padding: 5px;">
-                                                        <select name="medicines[0][medicine_id]" class="input-text" required>
-                                                            <option value="">Select Medicine</option>';
+                                            <table class="table table-bordered table-sm mb-2">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Medicine</th>
+                                                        <th>Dosage</th>
+                                                        <th>Frequency</th>
+                                                        <th>Duration</th>
+                                                        <th>Instructions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <select name="medicines[0][medicine_id]" class="form-select form-select-sm" required>
+                                                                <option value="">Select Medicine</option>';
                                                             
                                                             while($med = $medicines_list->fetch_assoc()){
                                                                 echo '<option value="'.$med['medicine_id'].'">'.$med['medicine_name'].' ('.$med['strength'].')</option>';
                                                             }
                                                             
                                                     echo '</select>
-                                                    </td>
-                                                    <td style="padding: 5px;">
-                                                        <input type="text" name="medicines[0][dosage]" class="input-text" placeholder="e.g. 1 tablet" required>
-                                                    </td>
-                                                    <td style="padding: 5px;">
-                                                        <input type="text" name="medicines[0][frequency]" class="input-text" placeholder="e.g. Twice daily" required>
-                                                    </td>
-                                                    <td style="padding: 5px;">
-                                                        <input type="text" name="medicines[0][duration]" class="input-text" placeholder="e.g. 7 days" required>
-                                                    </td>
-                                                    <td style="padding: 5px;">
-                                                        <input type="text" name="medicines[0][instructions]" class="input-text" placeholder="Special instructions">
-                                                    </td>
-                                                </tr>
+                                                        </td>
+                                                        <td><input type="text" name="medicines[0][dosage]" class="form-control form-control-sm" placeholder="e.g. 1 tablet" required></td>
+                                                        <td><input type="text" name="medicines[0][frequency]" class="form-control form-control-sm" placeholder="e.g. Twice daily" required></td>
+                                                        <td><input type="text" name="medicines[0][duration]" class="form-control form-control-sm" placeholder="e.g. 7 days" required></td>
+                                                        <td><input type="text" name="medicines[0][instructions]" class="form-control form-control-sm" placeholder="Special instructions"></td>
+                                                    </tr>
+                                                </tbody>
                                             </table>
-                                            <button type="button" onclick="addMedicineRow()" class="login-btn btn-primary-soft btn" style="margin-bottom: 10px;">Add Another Medicine</button>
+                                            <button type="button" onclick="addMedicineRow()" class="btn btn-outline-primary btn-sm">Add Another Medicine</button>
                                         </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <label for="follow_up_date" class="form-label">Follow-up Date (Optional): </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <input type="date" name="follow_up_date" class="input-text"><br><br>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <label for="follow_up_instructions" class="form-label">Follow-up Instructions (Optional): </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="label-td" colspan="2">
-                                        <textarea name="follow_up_instructions" class="input-text" rows="2" placeholder="Follow-up instructions"></textarea><br><br>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td colspan="2" style="padding-top: 20px;">
-                                        <div style="display: flex; gap: 10px; justify-content: center;">
-                                            <input type="submit" value="Create Prescription" class="login-btn btn-primary btn" style="padding: 12px 30px; font-size: 16px; cursor: pointer;">
-                                            <a href="appointment.php"><input type="button" value="Cancel" class="login-btn btn-primary-soft btn" style="padding: 12px 30px;"></a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </table>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="follow_up_date" class="form-label">Follow-up Date (Optional)</label>
+                                        <input type="date" name="follow_up_date" class="form-control">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="follow_up_instructions" class="form-label">Follow-up Instructions (Optional)</label>
+                                        <textarea name="follow_up_instructions" class="form-control" rows="2" placeholder="Follow-up instructions"></textarea>
+                                    </div>
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <input type="submit" value="Create Prescription" class="btn btn-primary">
+                                        <a href="appointment.php" class="btn btn-secondary">Cancel</a>
+                                    </div>
+                                </div>
+                            </div>
                             </form>
                             
                             <script>
@@ -759,7 +628,7 @@
                                     optionsHtml += "<option value=\\"" + med.id + "\\">" + med.name + " (" + med.strength + ")</option>";
                                 });
                                 
-                                newRow.innerHTML = "<td style=\\"padding: 5px;\\"><select name=\\"medicines[" + medicineCount + "][medicine_id]\\" class=\\"input-text\\" required>" + optionsHtml + "</select></td><td style=\\"padding: 5px;\\"><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][dosage]\\" class=\\"input-text\\" placeholder=\\"e.g. 1 tablet\\" required></td><td style=\\"padding: 5px;\\"><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][frequency]\\" class=\\"input-text\\" placeholder=\\"e.g. Twice daily\\" required></td><td style=\\"padding: 5px;\\"><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][duration]\\" class=\\"input-text\\" placeholder=\\"e.g. 7 days\\" required></td><td style=\\"padding: 5px;\\"><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][instructions]\\" class=\\"input-text\\" placeholder=\\"Special instructions\\"></td>";
+                                newRow.innerHTML = "<td><select name=\\"medicines[" + medicineCount + "][medicine_id]\\" class=\\"form-select form-select-sm\\" required>" + optionsHtml + "</select></td><td><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][dosage]\\" class=\\"form-control form-control-sm\\" placeholder=\\"e.g. 1 tablet\\" required></td><td><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][frequency]\\" class=\\"form-control form-control-sm\\" placeholder=\\"e.g. Twice daily\\" required></td><td><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][duration]\\" class=\\"form-control form-control-sm\\" placeholder=\\"e.g. 7 days\\" required></td><td><input type=\\"text\\" name=\\"medicines[" + medicineCount + "][instructions]\\" class=\\"form-control form-control-sm\\" placeholder=\\"Special instructions\\"></td>";
                                 medicineCount++;
                             }
                             </script>
@@ -767,6 +636,7 @@
                     </center>
             </div>
             </div>
+            <!-- END HERE: Bootstrap Popup Section - Create Prescription -->
             ';
         }elseif($action=='create-summary'){
             $appointment_id = $_GET['appointment_id'];
@@ -780,92 +650,59 @@
                 $title = $app_data['title'];
                 
                 echo '
+                <!-- START HERE: Bootstrap Popup Section - My Appointment Summary with Scrollbar -->
                 <div id="popup1" class="overlay">
-                        <div class="popup">
+                        <div class="popup" style="max-height: 90vh; overflow-y: auto;">
                         <center>
                             <h2>Create Visit Summary</h2>
                             <a class="close" href="appointment.php">&times;</a>
-                            <div class="content">
+                            <div class="content" style="padding: 20px;">
                                 <form action="visit-summary.php" method="POST">
                                 <input type="hidden" name="appointment_id" value="'.$appointment_id.'">
-                                <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label class="form-label">Patient: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <b>'.$patient_name.'</b> - '.$title.'<br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="chief_complaint" class="form-label">Chief Complaint: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <textarea name="chief_complaint" class="input-text" rows="2" placeholder="Main complaint" required></textarea><br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="examination_findings" class="form-label">Examination Findings (Optional): </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <textarea name="examination_findings" class="input-text" rows="3" placeholder="Physical examination findings"></textarea><br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="diagnosis" class="form-label">Diagnosis: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <textarea name="diagnosis" class="input-text" rows="2" placeholder="Diagnosis" required></textarea><br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="treatment_plan" class="form-label">Treatment Plan (Optional): </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <textarea name="treatment_plan" class="input-text" rows="2" placeholder="Treatment plan"></textarea><br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="notes" class="form-label">Additional Notes (Optional): </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <textarea name="notes" class="input-text" rows="2" placeholder="Additional notes"></textarea><br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="2">
-                                            <input type="submit" name="create_summary" value="Create Summary" class="login-btn btn-primary btn">
-                                            <a href="appointment.php"><input type="button" value="Cancel" class="login-btn btn-primary-soft btn"></a>
-                                        </td>
-                                    </tr>
-                                </table>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Patient:</label>
+                                            <p class="mb-0"><strong>'.$patient_name.'</strong> - '.$title.'</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="chief_complaint" class="form-label">Chief Complaint</label>
+                                            <textarea name="chief_complaint" class="form-control" rows="2" placeholder="Main complaint" required></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="examination_findings" class="form-label">Examination Findings (Optional)</label>
+                                            <textarea name="examination_findings" class="form-control" rows="3" placeholder="Physical examination findings"></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="diagnosis" class="form-label">Diagnosis</label>
+                                            <textarea name="diagnosis" class="form-control" rows="2" placeholder="Diagnosis" required></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="treatment_plan" class="form-label">Treatment Plan (Optional)</label>
+                                            <textarea name="treatment_plan" class="form-control" rows="2" placeholder="Treatment plan"></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="notes" class="form-label">Additional Notes (Optional)</label>
+                                            <textarea name="notes" class="form-control" rows="2" placeholder="Additional notes"></textarea>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <input type="submit" name="create_summary" value="Create Summary" class="btn btn-primary">
+                                            <a href="appointment.php" class="btn btn-secondary">Cancel</a>
+                                        </div>
+                                    </div>
+                                </div>
                                 </form>
                             </div>
                         </center>
                         <br><br>
                 </div>
                 </div>
+                <!-- END HERE: Bootstrap Popup Section - My Appointment Summary with Scrollbar -->
                 ';
             }
         }elseif($action=='summary-created'){
             echo '
+            <!-- START HERE: Bootstrap Popup Section - Summary Created Success -->
             <div id="popup1" class="overlay">
                     <div class="popup">
                     <center>
@@ -875,19 +712,21 @@
                         <div class="content">
                         Visit summary has been recorded.<br><br>
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        <a href="appointment.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;OK&nbsp;&nbsp;</font></button></a>
-                        <br><br><br><br>
+                        <div class="d-flex justify-content-center">
+                        <a href="appointment.php" class="btn btn-primary">OK</a>
                         </div>
                     </center>
             </div>
             </div>
+            <!-- END HERE: Bootstrap Popup Section - Summary Created Success -->
             ';
     }
 }
 
     ?>
     </div>
-
+    <!-- START HERE: Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- END HERE: Bootstrap JS Bundle -->
 </body>
 </html>

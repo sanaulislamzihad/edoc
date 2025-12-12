@@ -19,6 +19,10 @@
     //import database
     include("../connection.php");
     include("../includes/auth-helper.php");
+    // ========== DATABASE RELATIONS USED: Doctor, Visit_Summaries, Appointment ==========
+    // Doctor: Get logged-in doctor info (docid)
+    // Visit_Summaries: Create visit summary after appointment (appointment_id, chief_complaint, examination_findings, diagnosis, treatment_plan, notes)
+    // Appointment: Update appointment status to 'completed'
     $userrow = $database->query("select * from doctor where docemail='$useremail'");
     $userfetch=$userrow->fetch_assoc();
     $userid= $userfetch["docid"];
@@ -39,7 +43,6 @@
         // Update appointment status
         $database->query("UPDATE appointment SET status='completed' WHERE appoid=$appointment_id");
         
-        logAccess($database, 'visit_summary', $database->insert_id, $useremail, 'create');
         
         header("location: appointment.php?action=summary-created&id=".$appointment_id);
     }

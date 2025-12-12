@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
-        
     <title>Sessions</title>
     <style>
-        .popup{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-        .sub-table{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-</style>
+        .popup{animation: transitionIn-Y-bottom 0.5s;}
+        .sub-table{animation: transitionIn-Y-bottom 0.5s;}
+    </style>
 </head>
 <body>
     <?php
@@ -39,6 +36,10 @@
 
     //import database
     include("../connection.php");
+    // ========== DATABASE RELATIONS USED: Patient, Schedule, Doctor ==========
+    // Patient: Get logged-in patient info (pid, pname)
+    // Schedule: Display available sessions with doctor details
+    // Doctor: Join to show doctor information (docname, docemail)
     $sqlmain= "select * from patient where pemail=?";
     $stmt = $database->prepare($sqlmain);
     $stmt->bind_param("s",$useremail);
@@ -52,13 +53,10 @@
     //echo $userid;
     //echo $username;
     
-    date_default_timezone_set('Asia/Kolkata');
-
+    date_default_timezone_set('Asia/Dhaka');
     $today = date('Y-m-d');
-
-
- //echo $userid;
- ?>
+    ?>
+    <!-- ========== PATIENT DASHBOARD & FEATURES - SCHEDULE VIEWING SECTION START ========== -->
  <div class="container">
      <div class="menu">
      <table class="menu-container" border="0">
@@ -101,6 +99,11 @@
                 <tr class="menu-row" >
                     <td class="menu-btn menu-icon-appoinment">
                         <a href="appointment.php" class="non-style-link-menu"><div><p class="menu-text">My Bookings</p></a></div>
+                    </td>
+                </tr>
+                <tr class="menu-row" >
+                    <td class="menu-btn menu-icon-appoinment">
+                        <a href="prescriptions.php" class="non-style-link-menu"><div><p class="menu-text">My Prescriptions</p></a></div>
                     </td>
                 </tr>
                 <tr class="menu-row" >
@@ -332,5 +335,7 @@
 
     </div>
 
+    <!-- ========== PATIENT DASHBOARD & FEATURES - SCHEDULE VIEWING SECTION END ========== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

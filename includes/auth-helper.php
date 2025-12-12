@@ -1,6 +1,8 @@
 <?php
-//learn from w3schools.com
-//Password hashing helper functions
+// ========== AUTHENTICATION & SECURITY - HELPER FUNCTIONS SECTION START ==========
+// ========== DATABASE RELATIONS USED: Schedule, Appointment ==========
+// Schedule: Check schedule availability (getScheduleMaxPatients function)
+// Appointment: Check appointment overlap and booking count (checkAppointmentOverlap, getScheduleBookedCount functions)
 
 function hashPassword($password) {
     // Hash password using bcrypt
@@ -10,22 +12,6 @@ function hashPassword($password) {
 function verifyPassword($password, $hash) {
     // Verify password against hash
     return password_verify($password, $hash);
-}
-
-function logAccess($database, $record_type, $record_id, $accessed_by, $access_type) {
-    // Log record access
-    $sql = "INSERT INTO record_access_log (record_type, record_id, accessed_by, access_type) VALUES (?, ?, ?, ?)";
-    $stmt = $database->prepare($sql);
-    $stmt->bind_param("siss", $record_type, $record_id, $accessed_by, $access_type);
-    $stmt->execute();
-}
-
-function logAudit($database, $table_name, $record_id, $action, $old_values, $new_values, $changed_by) {
-    // Log audit trail
-    $sql = "INSERT INTO audit_trail (table_name, record_id, action, old_values, new_values, changed_by) VALUES (?, ?, ?, ?, ?, ?)";
-    $stmt = $database->prepare($sql);
-    $stmt->bind_param("sissss", $table_name, $record_id, $action, $old_values, $new_values, $changed_by);
-    $stmt->execute();
 }
 
 function checkAppointmentOverlap($database, $scheduleid, $appodate, $exclude_appoid = null) {
@@ -67,6 +53,7 @@ function getScheduleBookedCount($database, $scheduleid) {
     $row = $result->fetch_assoc();
     return $row['count'] ?? 0;
 }
+// ========== AUTHENTICATION & SECURITY - HELPER FUNCTIONS SECTION END ==========
 
 ?>
 

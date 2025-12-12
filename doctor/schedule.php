@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
@@ -99,78 +101,47 @@
          </table>
         </div>
         <div class="dash-body">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
-                <tr >
-                    <td width="13%" >
-                    <a href="schedule.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
-                    </td>
-                    <td>
-                        <p style="font-size: 23px;padding-left:12px;font-weight: 600;">My Sessions</p>
-                                           
-                    </td>
-                    <td width="15%">
-                        <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Today's Date
-                        </p>
-                        <p class="heading-sub12" style="padding: 0;margin: 0;">
-                            <?php 
-
-                        date_default_timezone_set('Asia/Kolkata');
-
-                        $today = date('Y-m-d');
-                        echo $today;
-
-                        $list110 = $database->query("select  * from  schedule where docid=$userid;");
-
-                        ?>
-                        </p>
-                    </td>
-                    <td width="10%">
-                        <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
-                    </td>
-
-
-                </tr>
+            <div class="container-fluid mt-3">
+                <div class="row mb-3 align-items-center">
+                    <div class="col-auto">
+                        <a href="schedule.php" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Back</a>
+                    </div>
+                    <div class="col">
+                        <h5 class="mb-0">My Sessions</h5>
+                    </div>
+                    <div class="col-auto text-end">
+                        <small class="text-muted d-block">Today's Date</small>
+                        <strong><?php 
+                            date_default_timezone_set('Asia/Dhaka');
+                            $today = date('Y-m-d');
+                            echo $today;
+                            $list110 = $database->query("select  * from  schedule where docid=$userid;");
+                        ?></strong>
+                    </div>
+                    <div class="col-auto">
+                        <img src="../img/calendar.svg" width="30" alt="calendar">
+                    </div>
+                </div>
                
                 
-                <tr>
-                    <td colspan="4" style="padding-top:10px;width: 100%;" >
-                    
-                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">My Sessions (<?php echo $list110->num_rows; ?>) </p>
-                    </td>
-                    
-                </tr>
-                
-                <tr>
-                    <td colspan="4" style="padding-top:0px;width: 100%;" >
-                        <center>
-                        <table class="filter-container" border="0" >
-                        <tr>
-                           <td width="10%">
-
-                           </td> 
-                        <td width="5%" style="text-align: center;">
-                        Date:
-                        </td>
-                        <td width="30%">
-                        <form action="" method="post">
-                            
-                            <input type="date" name="sheduledate" id="date" class="input-text filter-container-items" style="margin: 0;width: 95%;">
-
-                        </td>
-                        
-                    <td width="12%">
-                        <input type="submit"  name="filter" value=" Filter" class=" btn-primary-soft btn button-icon btn-filter"  style="padding: 15px; margin :0;width:100%">
+                <div class="row mb-3">
+                    <div class="col">
+                        <h6>My Sessions (<?php echo $list110->num_rows; ?>)</h6>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <form action="" method="post" class="d-flex gap-2 align-items-end">
+                            <div class="flex-grow-1">
+                                <label class="form-label">Date:</label>
+                                <input type="date" name="sheduledate" id="date" class="form-control">
+                            </div>
+                            <div>
+                                <button type="submit" name="filter" class="btn btn-primary"><i class="bi bi-funnel"></i> Filter</button>
+                            </div>
                         </form>
-                    </td>
-
-                    </tr>
-                            </table>
-
-                        </center>
-                    </td>
-                    
-                </tr>
+                    </div>
+                </div>
                 
                 <?php
 
@@ -186,40 +157,19 @@
                     }
 
                 ?>
-                  
-                <tr>
-                   <td colspan="4">
-                       <center>
-                        <div class="abc scroll">
-                        <table width="93%" class="sub-table scrolldown" border="0">
-                        <thead>
-                        <tr>
-                                <th class="table-headin">
-                                    
-                                
-                                Session Title
-                                
-                                </th>
-                                
-                                
-                                <th class="table-headin">
-                                    
-                                    Sheduled Date & Time
-                                    
-                                </th>
-                                <th class="table-headin">
-                                    
-                                Max num that can be booked
-                                    
-                                </th>
-                                
-                                <th class="table-headin">
-                                    
-                                    Events
-                                    
-                                </tr>
-                        </thead>
-                        <tbody>
+                <div class="row">
+                    <div class="col">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Session Title</th>
+                                        <th>Scheduled Date & Time</th>
+                                        <th>Max num that can be booked</th>
+                                        <th>Events</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
                         
                             <?php
 
@@ -227,21 +177,11 @@
                                 $result= $database->query($sqlmain);
 
                                 if($result->num_rows==0){
-                                    echo '<tr>
-                                    <td colspan="4">
-                                    <br><br><br><br>
-                                    <center>
-                                    <img src="../img/notfound.svg" width="25%">
-                                    
-                                    <br>
-                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We  couldnt find anything related to your keywords !</p>
-                                    <a class="non-style-link" href="schedule.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Sessions &nbsp;</font></button>
-                                    </a>
-                                    </center>
-                                    <br><br><br><br>
-                                    </td>
-                                    </tr>';
-                                    
+                                    echo '<tr><td colspan="4" class="text-center py-5">
+                                        <img src="../img/notfound.svg" width="25%" class="mb-3"><br>
+                                        <p class="h5">We couldn\'t find anything related to your keywords!</p>
+                                        <a href="schedule.php" class="btn btn-primary mt-3">Show all Sessions</a>
+                                    </td></tr>';
                                 }
                                 else{
                                 for ( $x=0; $x<$result->num_rows;$x++){
@@ -253,24 +193,14 @@
                                     $scheduletime=$row["scheduletime"];
                                     $nop=$row["nop"];
                                     echo '<tr>
-                                        <td> &nbsp;'.
-                                        substr($title,0,30)
-                                        .'</td>
-                                        
-                                        <td style="text-align:center;">
-                                            '.substr($scheduledate,0,10).' '.substr($scheduletime,0,5).'
-                                        </td>
-                                        <td style="text-align:center;">
-                                            '.$nop.'
-                                        </td>
-
+                                        <td>'.substr($title,0,30).'</td>
+                                        <td class="text-center">'.substr($scheduledate,0,10).' '.substr($scheduletime,0,5).'</td>
+                                        <td class="text-center">'.$nop.'</td>
                                         <td>
-                                        <div style="display:flex;justify-content: center;">
-                                        
-                                        <a href="?action=view&id='.$scheduleid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">View</font></button></a>
-                                       &nbsp;&nbsp;&nbsp;
-                                       <a href="?action=drop&id='.$scheduleid.'&name='.$title.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Cancel Session</font></button></a>
-                                        </div>
+                                            <div class="btn-group">
+                                                <a href="?action=view&id='.$scheduleid.'" class="btn btn-sm btn-outline-info">View</a>
+                                                <a href="?action=drop&id='.$scheduleid.'&name='.$title.'" class="btn btn-sm btn-outline-danger">Cancel Session</a>
+                                            </div>
                                         </td>
                                     </tr>';
                                     
@@ -278,18 +208,12 @@
                             }
                                  
                             ?>
- 
-                            </tbody>
-
-                        </table>
+                                </tbody>
+                            </table>
                         </div>
-                        </center>
-                   </td> 
-                </tr>
-                       
-                        
-                        
-            </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <?php
@@ -309,10 +233,9 @@
                             You want to delete this record<br>('.substr($nameget,0,40).').
                             
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        <a href="delete-session.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"<font class="tn-in-text">&nbsp;Yes&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
-                        <a href="schedule.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;No&nbsp;&nbsp;</font></button></a>
-
+                        <div class="d-flex justify-content-center gap-2">
+                        <a href="delete-session.php?id='.$id.'" class="btn btn-primary">Yes</a>
+                        <a href="schedule.php" class="btn btn-secondary">No</a>
                         </div>
                     </center>
             </div>
@@ -336,14 +259,15 @@
             $result12= $database->query($sqlmain12);
             echo '
             <div id="popup1" class="overlay">
-                    <div class="popup" style="width: 70%;">
+                    <div class="popup" style="width: 70%; max-height: 90vh; overflow-y: auto;">
                     <center>
                         <h2></h2>
                         <a class="close" href="schedule.php">&times;</a>
-                        <div class="content">
+                        <div class="content" style="padding: 20px;">
                             
                             
                         </div>
+                        <!-- START HERE: Bootstrap Card Section - View Session Details with Scrollbar -->
                         <div class="abc scroll" style="display: flex;justify-content: center;">
                         <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
                         
@@ -496,6 +420,7 @@
 
                         </table>
                         </div>
+                        <!-- END HERE: Bootstrap Card Section - View Session Details with Scrollbar -->
                     </center>
                     <br><br>
             </div>
@@ -506,6 +431,6 @@
 
     ?>
     </div>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

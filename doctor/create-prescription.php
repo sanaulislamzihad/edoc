@@ -55,9 +55,6 @@
             }
         }
         
-        // Log access
-        logAccess($database, 'prescription', $prescription_id, $useremail, 'create');
-        
         header("location: prescriptions.php?action=prescription-added&id=".$prescription_id);
     }
 

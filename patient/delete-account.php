@@ -1,6 +1,8 @@
 <?php
-
-    session_start();
+// ========== PATIENT DASHBOARD & FEATURES - ACCOUNT DELETION SECTION START ==========
+// This file handles permanent account deletion
+// Removes patient data from both patient and webuser tables
+session_start();
 
     if(isset($_SESSION["user"])){
         if(($_SESSION["user"])=="" or $_SESSION['usertype']!='p'){
@@ -16,6 +18,9 @@
 
     //import database
     include("../connection.php");
+    // ========== DATABASE RELATIONS USED: Patient, WebUser ==========
+    // Patient: Delete patient record permanently
+    // WebUser: Delete user authentication record
     $sqlmain= "select * from patient where pemail=?";
     $stmt = $database->prepare($sqlmain);
     $stmt->bind_param("s",$useremail);
@@ -53,6 +58,5 @@
         //print_r($email);
         header("location: ../logout.php");
     }
-
-
+// ========== PATIENT DASHBOARD & FEATURES - ACCOUNT DELETION SECTION END ==========
 ?>

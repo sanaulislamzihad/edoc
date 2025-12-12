@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="../css/animations.css">  
     <link rel="stylesheet" href="../css/main.css">  
     <link rel="stylesheet" href="../css/admin.css">
-        
     <title>Doctors</title>
     <style>
-        .popup{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-        .sub-table{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-</style>
+        .popup{animation: transitionIn-Y-bottom 0.5s;}
+        .sub-table{animation: transitionIn-Y-bottom 0.5s;}
+    </style>
 </head>
 <body>
     <?php
@@ -43,10 +40,10 @@
     ?>
     <div class="container">
         <div class="menu">
-            <table class="menu-container" border="0">
+            <table class="menu-container" >
                 <tr>
                     <td style="padding:10px" colspan="2">
-                        <table border="0" class="profile-container">
+                        <table  class="profile-container">
                             <tr>
                                 <td width="30%" style="padding-left:20px" >
                                     <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
@@ -90,76 +87,57 @@
                         <a href="patient.php" class="non-style-link-menu"><div><p class="menu-text">Patients</p></a></div>
                     </td>
                 </tr>
+                <tr class="menu-row" >
+                    <td class="menu-btn menu-icon-appoinment">
+                        <a href="reports.php" class="non-style-link-menu"><div><p class="menu-text">Reports</p></a></div>
+                    </td>
+                </tr>
 
             </table>
         </div>
         <div class="dash-body">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
-                <tr >
-                    <td width="13%">
-                        <a href="doctors.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
-                    </td>
-                    <td>
-                        
-                        <form action="" method="post" class="header-search">
-
-                            <input type="search" name="search" class="input-text header-searchbar" placeholder="Search Doctor name or Email" list="doctors">&nbsp;&nbsp;
-                            
+            <div class="container-fluid mt-3">
+                <div class="row mb-3">
+                    <div class="col-auto">
+                        <a href="doctors.php" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Back</a>
+                    </div>
+                    <div class="col">
+                        <form action="" method="post" class="d-flex gap-2">
+                            <input type="search" name="search" class="form-control" placeholder="Search Doctor name or Email" list="doctors">
                             <?php
                                 echo '<datalist id="doctors">';
-                                $list11 = $database->query("select  docname,docemail from  doctor;");
-
+                                $list11 = $database->query("select docname,docemail from doctor;");
                                 for ($y=0;$y<$list11->num_rows;$y++){
                                     $row00=$list11->fetch_assoc();
-                                    $d=$row00["docname"];
-                                    $c=$row00["docemail"];
-                                    echo "<option value='$d'><br/>";
-                                    echo "<option value='$c'><br/>";
-                                };
-
-                            echo ' </datalist>';
-?>
-                            
-                       
-                            <input type="Submit" value="Search" class="login-btn btn-primary btn" style="padding-left: 25px;padding-right: 25px;padding-top: 10px;padding-bottom: 10px;">
-                        
+                                    echo "<option value='".$row00["docname"]."'>";
+                                    echo "<option value='".$row00["docemail"]."'>";
+                                }
+                                echo '</datalist>';
+                            ?>
+                            <button type="submit" class="btn btn-primary">Search</button>
                         </form>
-                        
-                    </td>
-                    <td width="15%">
-                        <p style="font-size: 14px;color: rgb(119, 119, 119);padding: 0;margin: 0;text-align: right;">
-                            Today's Date
-                        </p>
-                        <p class="heading-sub12" style="padding: 0;margin: 0;">
-                            <?php 
-                        date_default_timezone_set('Asia/Kolkata');
-
-                        $date = date('Y-m-d');
-                        echo $date;
-                        ?>
-                        </p>
-                    </td>
-                    <td width="10%">
-                        <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
-                    </td>
-
-
-                </tr>
-               
-                <tr >
-                    <td colspan="2" style="padding-top:30px;">
-                        <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">Add New Doctor</p>
-                    </td>
-                    <td colspan="2">
-                        <a href="?action=add&id=none&error=0" class="non-style-link"><button  class="login-btn btn-primary btn button-icon"  style="display: flex;justify-content: center;align-items: center;margin-left:75px;background-image: url('../img/icons/add.svg');">Add New</font></button>
-                            </a></td>
-                </tr>
-                <tr>
-                    <td colspan="4" style="padding-top:10px;">
-                        <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">All Doctors (<?php echo $list11->num_rows; ?>)</p>
-                    </td>
-                    
-                </tr>
+                    </div>
+                    <div class="col-auto text-end">
+                        <small class="text-muted d-block">Today's Date</small>
+                        <strong><?php date_default_timezone_set('Asia/Dhaka'); echo date('Y-m-d'); ?></strong>
+                    </div>
+                    <div class="col-auto">
+                        <img src="../img/calendar.svg" width="30" alt="calendar">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col">
+                        <h5 class="mb-0">Add New Doctor</h5>
+                    </div>
+                    <div class="col-auto">
+                        <a href="?action=add&id=none&error=0" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add New</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <h6>All Doctors (<?php echo $list11->num_rows; ?>)</h6>
+                    </div>
+                </div>
                 <?php
                     if($_POST){
                         $keyword=$_POST["search"];
@@ -174,105 +152,58 @@
 
                 ?>
                   
-                <tr>
-                   <td colspan="4">
-                       <center>
-                        <div class="abc scroll">
-                        <table width="93%" class="sub-table scrolldown" border="0">
-                        <thead>
-                        <tr>
-                                <th class="table-headin">
-                                    
-                                
-                                Doctor Name
-                                
-                                </th>
-                                <th class="table-headin">
-                                    Email
-                                </th>
-                                <th class="table-headin">
-                                    
-                                    Specialties
-                                    
-                                </th>
-                                <th class="table-headin">
-                                    
-                                    Events
-                                    
-                                </tr>
-                        </thead>
-                        <tbody>
-                        
-                            <?php
-
-                                
-                                $result= $database->query($sqlmain);
-
-                                if($result->num_rows==0){
-                                    echo '<tr>
-                                    <td colspan="4">
-                                    <br><br><br><br>
-                                    <center>
-                                    <img src="../img/notfound.svg" width="25%">
-                                    
-                                    <br>
-                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We  couldnt find anything related to your keywords !</p>
-                                    <a class="non-style-link" href="doctors.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Doctors &nbsp;</font></button>
-                                    </a>
-                                    </center>
-                                    <br><br><br><br>
-                                    </td>
-                                    </tr>';
-                                    
-                                }
-                                else{
-                                for ( $x=0; $x<$result->num_rows;$x++){
-                                    $row=$result->fetch_assoc();
-                                    $docid=$row["docid"];
-                                    $name=$row["docname"];
-                                    $email=$row["docemail"];
-                                    $spe=$row["specialties"];
-                                    $spcil_res= $database->query("select sname from specialties where id='$spe'");
-                                    $spcil_array= $spcil_res->fetch_assoc();
-                                    $spcil_name=$spcil_array["sname"];
-                                    echo '<tr>
-                                        <td> &nbsp;'.
-                                        substr($name,0,30)
-                                        .'</td>
-                                        <td>
-                                        '.substr($email,0,20).'
-                                        </td>
-                                        <td>
-                                            '.substr($spcil_name,0,20).'
-                                        </td>
-
-                                        <td>
-                                        <div style="display:flex;justify-content: center;">
-                                        <a href="?action=edit&id='.$docid.'&error=0" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-edit"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Edit</font></button></a>
-                                        &nbsp;&nbsp;&nbsp;
-                                        <a href="?action=view&id='.$docid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">View</font></button></a>
-                                       &nbsp;&nbsp;&nbsp;
-                                       <a href="?action=drop&id='.$docid.'&name='.$name.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Remove</font></button></a>
-                                        </div>
-                                        </td>
-                                    </tr>';
-                                    
-                                }
-                            }
-                                 
-                            ?>
- 
-                            </tbody>
-
-                        </table>
+                <div class="row">
+                    <div class="col">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Doctor Name</th>
+                                        <th>Email</th>
+                                        <th>Specialties</th>
+                                        <th>Events</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php
+                                    $result= $database->query($sqlmain);
+                                    if($result->num_rows==0){
+                                        echo '<tr><td colspan="4" class="text-center py-5">
+                                            <img src="../img/notfound.svg" width="25%" class="mb-3"><br>
+                                            <p class="h5">We couldn\'t find anything related to your keywords!</p>
+                                            <a href="doctors.php" class="btn btn-primary mt-3">Show all Doctors</a>
+                                        </td></tr>';
+                                    } else {
+                                        for ($x=0; $x<$result->num_rows;$x++){
+                                            $row=$result->fetch_assoc();
+                                            $docid=$row["docid"];
+                                            $name=$row["docname"];
+                                            $email=$row["docemail"];
+                                            $spe=$row["specialties"];
+                                            $spcil_res= $database->query("select sname from specialties where id='$spe'");
+                                            $spcil_array= $spcil_res->fetch_assoc();
+                                            $spcil_name=$spcil_array["sname"];
+                                            echo '<tr>
+                                                <td>'.substr($name,0,30).'</td>
+                                                <td>'.substr($email,0,20).'</td>
+                                                <td>'.substr($spcil_name,0,20).'</td>
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <a href="?action=edit&id='.$docid.'&error=0" class="btn btn-sm btn-outline-primary">Edit</a>
+                                                        <a href="?action=view&id='.$docid.'" class="btn btn-sm btn-outline-info">View</a>
+                                                        <a href="?action=drop&id='.$docid.'&name='.$name.'" class="btn btn-sm btn-outline-danger">Remove</a>
+                                                    </div>
+                                                </td>
+                                            </tr>';
+                                        }
+                                    }
+                                    ?>
+                                </tbody>
+                            </table>
                         </div>
-                        </center>
-                   </td> 
-                </tr>
-                       
-                        
-                        
-            </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     <?php 
@@ -292,10 +223,9 @@
                             You want to delete this record<br>('.substr($nameget,0,40).').
                             
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        <a href="delete-doctor.php?id='.$id.'" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"<font class="tn-in-text">&nbsp;Yes&nbsp;</font></button></a>&nbsp;&nbsp;&nbsp;
-                        <a href="doctors.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;No&nbsp;&nbsp;</font></button></a>
-
+                        <div class="d-flex justify-content-center gap-2">
+                        <a href="delete-doctor.php?id='.$id.'" class="btn btn-primary">Yes</a>
+                        <a href="doctors.php" class="btn btn-secondary">No</a>
                         </div>
                     </center>
             </div>
@@ -324,79 +254,33 @@
                             eDoc Web App<br>
                             
                         </div>
-                        <div style="display: flex;justify-content: center;">
-                        <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
-                        
-                            <tr>
-                                <td>
-                                    <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">View Details.</p><br><br>
-                                </td>
-                            </tr>
-                            
-                            <tr>
-                                
-                                <td class="label-td" colspan="2">
-                                    <label for="name" class="form-label">Name: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    '.$name.'<br><br>
-                                </td>
-                                
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="Email" class="form-label">Email: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                '.$email.'<br><br>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="nic" class="form-label">NIC: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                '.$nic.'<br><br>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="Tele" class="form-label">Telephone: </label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                '.$tele.'<br><br>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="label-td" colspan="2">
-                                    <label for="spec" class="form-label">Specialties: </label>
-                                    
-                                </td>
-                            </tr>
-                            <tr>
-                            <td class="label-td" colspan="2">
-                            '.$spcil_name.'<br><br>
-                            </td>
-                            </tr>
-                            <tr>
-                                <td colspan="2">
-                                    <a href="doctors.php"><input type="button" value="OK" class="login-btn btn-primary-soft btn" ></a>
-                                
-                                    
-                                </td>
-                
-                            </tr>
-                           
-
-                        </table>
+                        <div class="container">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title mb-4">View Details</h5>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Name:</label>
+                                    <p>'.$name.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Email:</label>
+                                    <p>'.$email.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">NIC:</label>
+                                    <p>'.$nic.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Telephone:</label>
+                                    <p>'.$tele.'</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Specialties:</label>
+                                    <p>'.$spcil_name.'</p>
+                                </div>
+                                <a href="doctors.php" class="btn btn-primary">OK</a>
+                            </div>
+                        </div>
                         </div>
                     </center>
                     <br><br>
@@ -422,20 +306,11 @@
                         <a class="close" href="doctors.php">&times;</a> 
                         <div style="display: flex;justify-content: center;">
                         <div class="abc">
-                        <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
-                        <tr>
-                                <td class="label-td" colspan="2">'.
-                                    $errorlist[$error_1]
-                                .'</td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Add New Doctor.</p><br><br>
-                                </td>
-                            </tr>
-                            
-                            <tr>
-                                <form action="add-new.php" method="POST" class="add-new-form">
+                        <div class="card">
+                            <div class="card-body">
+                                <form action="add-new.php" method="POST">
+                                    '.$errorlist[$error_1].'
+                                    <h5 class="card-title mb-4">Add New Doctor</h5>
                                 <td class="label-td" colspan="2">
                                     <label for="name" class="form-label">Name: </label>
                                 </td>
@@ -555,10 +430,8 @@
                                     
                                     
                                 </div>
-                                <div style="display: flex;justify-content: center;">
-                                
-                                <a href="doctors.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;OK&nbsp;&nbsp;</font></button></a>
-
+                                <div class="d-flex justify-content-center">
+                                <a href="doctors.php" class="btn btn-primary">OK</a>
                                 </div>
                                 <br><br>
                             </center>
@@ -597,125 +470,55 @@
                             <center>
                             
                                 <a class="close" href="doctors.php">&times;</a> 
-                                <div style="display: flex;justify-content: center;">
-                                <div class="abc">
-                                <table width="80%" class="sub-table scrolldown add-doc-form-container" border="0">
-                                <tr>
-                                        <td class="label-td" colspan="2">'.
-                                            $errorlist[$error_1]
-                                        .'</td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <p style="padding: 0;margin: 0;text-align: left;font-size: 25px;font-weight: 500;">Edit Doctor Details.</p>
-                                        Doctor ID : '.$id.' (Auto Generated)<br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <form action="edit-doc.php" method="POST" class="add-new-form">
-                                            <label for="Email" class="form-label">Email: </label>
+                                <div class="container">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <form action="edit-doc.php" method="POST">
+                                            '.$errorlist[$error_1].'
+                                            <h5 class="card-title mb-4">Edit Doctor Details</h5>
+                                            <p class="text-muted">Doctor ID: '.$id.' (Auto Generated)</p>
                                             <input type="hidden" value="'.$id.'" name="id00">
-                                            <input type="hidden" name="oldemail" value="'.$email.'" >
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                        <input type="email" name="email" class="input-text" placeholder="Email Address" value="'.$email.'" required><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        
-                                        <td class="label-td" colspan="2">
-                                            <label for="name" class="form-label">Name: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="text" name="name" class="input-text" placeholder="Doctor Name" value="'.$name.'" required><br>
-                                        </td>
-                                        
-                                    </tr>
-                                    
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="nic" class="form-label">NIC: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="text" name="nic" class="input-text" placeholder="NIC Number" value="'.$nic.'" required><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="Tele" class="form-label">Telephone: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="tel" name="Tele" class="input-text" placeholder="Telephone Number" value="'.$tele.'" required><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="spec" class="form-label">Choose specialties: (Current'.$spcil_name.')</label>
-                                            
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <select name="spec" id="" class="box">';
-                                                
-                
-                                                $list11 = $database->query("select  * from  specialties;");
-                
+                                            <input type="hidden" name="oldemail" value="'.$email.'">
+                                            <div class="mb-3">
+                                                <label for="Email" class="form-label">Email:</label>
+                                                <input type="email" name="email" class="form-control" placeholder="Email Address" value="'.$email.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="name" class="form-label">Name:</label>
+                                                <input type="text" name="name" class="form-control" placeholder="Doctor Name" value="'.$name.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="nic" class="form-label">NIC:</label>
+                                                <input type="text" name="nic" class="form-control" placeholder="NIC Number" value="'.$nic.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="Tele" class="form-label">Telephone:</label>
+                                                <input type="tel" name="Tele" class="form-control" placeholder="Telephone Number" value="'.$tele.'" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="spec" class="form-label">Choose specialties: (Current: '.$spcil_name.')</label>
+                                                <select name="spec" class="form-select">';
+                                                $list11 = $database->query("select * from specialties;");
                                                 for ($y=0;$y<$list11->num_rows;$y++){
                                                     $row00=$list11->fetch_assoc();
-                                                    $sn=$row00["sname"];
-                                                    $id00=$row00["id"];
-                                                    echo "<option value=".$id00.">$sn</option><br/>";
-                                                };
-                
-                
-                
-                                                
-                                echo     '       </select><br><br>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="password" class="form-label">Password: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="password" name="password" class="input-text" placeholder="Defind a Password" required><br>
-                                        </td>
-                                    </tr><tr>
-                                        <td class="label-td" colspan="2">
-                                            <label for="cpassword" class="form-label">Conform Password: </label>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="label-td" colspan="2">
-                                            <input type="password" name="cpassword" class="input-text" placeholder="Conform Password" required><br>
-                                        </td>
-                                    </tr>
-                                    
-                        
-                                    <tr>
-                                        <td colspan="2">
-                                            <input type="reset" value="Reset" class="login-btn btn-primary-soft btn" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                        
-                                            <input type="submit" value="Save" class="login-btn btn-primary btn">
-                                        </td>
-                        
-                                    </tr>
-                                
-                                    </form>
-                                    </tr>
-                                </table>
+                                                    echo "<option value=".$row00["id"].">".$row00["sname"]."</option>";
+                                                }
+                                                echo '</select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="password" class="form-label">Password:</label>
+                                                <input type="password" name="password" class="form-control" placeholder="Define a Password" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="cpassword" class="form-label">Confirm Password:</label>
+                                                <input type="password" name="cpassword" class="form-control" placeholder="Confirm Password" required>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                <input type="reset" value="Reset" class="btn btn-secondary">
+                                                <input type="submit" value="Save" class="btn btn-primary">
+                                            </div>
+                                        </form>
+                                    </div>
                                 </div>
                                 </div>
                             </center>
@@ -735,10 +538,8 @@
                                 
                                 
                             </div>
-                            <div style="display: flex;justify-content: center;">
-                            
-                            <a href="doctors.php" class="non-style-link"><button  class="btn-primary btn"  style="display: flex;justify-content: center;align-items: center;margin:10px;padding:10px;"><font class="tn-in-text">&nbsp;&nbsp;OK&nbsp;&nbsp;</font></button></a>
-
+                            <div class="d-flex justify-content-center">
+                            <a href="doctors.php" class="btn btn-primary">OK</a>
                             </div>
                             <br><br>
                         </center>
@@ -752,7 +553,6 @@
     };
 
 ?>
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

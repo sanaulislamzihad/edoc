@@ -4,16 +4,33 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="css/animations.css">  
     <link rel="stylesheet" href="css/main.css">  
+    <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="css/login.css">
-        
     <title>Login</title>
-
-    
-    
 </head>
-<body>
+<body class="d-flex flex-column" style="min-height: 100vh; padding-top: 70px;">
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container ">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-heart-pulse-fill"></i> eDoc
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link px-4 ms-2 " href="signup.php">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
     <?php
 
     //learn from w3schools.com
@@ -25,7 +42,7 @@
     $_SESSION["usertype"]="";
     
     // Set the new timezone
-    date_default_timezone_set('Asia/Kolkata');
+    date_default_timezone_set('Asia/Dhaka');
     $date = date('Y-m-d');
 
     $_SESSION["date"]=$date;
@@ -40,6 +57,11 @@
 
 
     if($_POST){
+        // ========== DATABASE RELATIONS USED: WebUser, Patient, Doctor, Admin ==========
+        // WebUser: Check user type (p=patient, d=doctor, a=admin)
+        // Patient: Verify patient credentials and update password hash
+        // Doctor: Verify doctor credentials and update password hash  
+        // Admin: Verify admin credentials and update password hash
 
         $email=$_POST['useremail'];
         $password=$_POST['userpassword'];
@@ -166,75 +188,35 @@
 
 
 
-    <center>
-    <div class="container">
-        <table border="0" style="margin: 0;padding: 0;width: 60%;">
-            <tr>
-                <td>
-                    <p class="header-text">Welcome Back!</p>
-                </td>
-            </tr>
-        <div class="form-body">
-            <tr>
-                <td>
-                    <p class="sub-text">Login with your details to continue</p>
-                </td>
-            </tr>
-            <tr>
-                <form action="" method="POST" >
-                <td class="label-td">
-                    <label for="useremail" class="form-label">Email: </label>
-                </td>
-            </tr>
-            <tr>
-                <td class="label-td">
-                    <input type="email" name="useremail" class="input-text" placeholder="Email Address" required>
-                </td>
-            </tr>
-            <tr>
-                <td class="label-td">
-                    <label for="userpassword" class="form-label">Password: </label>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="label-td">
-                    <input type="Password" name="userpassword" class="input-text" placeholder="Password" required>
-                </td>
-            </tr>
-
-
-            <tr>
-                <td><br>
-                <?php echo $error ?>
-                </td>
-            </tr>
-
-            <tr>
-                <td>
-                    <input type="submit" value="Login" class="login-btn btn-primary btn">
-                </td>
-            </tr>
-        </div>
-            <tr>
-                <td>
-                    <br>
-                    <label for="" class="sub-text" style="font-weight: 280;">Don't have an account&#63; </label>
-                    <a href="signup.php" class="hover-link1 non-style-link">Sign Up</a>
-                    <br>
-                    <label for="" class="sub-text" style="font-weight: 280;">Forgot password&#63; </label>
-                    <a href="forgot-password.php" class="hover-link1 non-style-link">Reset Password</a>
-                    <br><br><br>
-                </td>
-            </tr>
-                        
-                        
-    
-                        
+    <!-- ========== LOGIN FORM SECTION START ========== -->
+    <div class="d-flex justify-content-center align-items-center flex-grow-1 w-100 px-3">
+        <div class="w-100" style="max-width: 500px;">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="card-title text-center mb-4">Welcome Back!</h2>
+                    <p class="text-center text-muted mb-4">Login with your details to continue</p>
+                    <form action="" method="POST" class="needs-validation" novalidate>
+                        <?php echo $error; ?>
+                        <div class="mb-3">
+                            <label for="useremail" class="form-label">Email:</label>
+                            <input type="email" name="useremail" class="form-control" placeholder="Email Address" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userpassword" class="form-label">Password:</label>
+                            <input type="password" name="userpassword" class="form-control" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
                     </form>
-        </table>
-
+                    <div class="text-center">
+                        <p class="mb-2"><small>Don't have an account? <a href="signup.php" class="text-decoration-none">Sign Up</a></small></p>
+                        <p class="mb-0"><small>Forgot password? <a href="forgot-password.php" class="text-decoration-none">Reset Password</a></small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-</center>
+    <!-- ========== LOGIN FORM SECTION END ========== -->
+    <!-- ========== AUTHENTICATION & SECURITY - LOGIN SYSTEM SECTION END ========== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
