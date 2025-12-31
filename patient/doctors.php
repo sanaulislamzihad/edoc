@@ -36,7 +36,7 @@
 
     //import database
     include("../connection.php");
-    // ========== DATABASE RELATIONS USED: Patient, Doctor, Specialties ==========
+    //  DATABASE RELATIONS USED: Patient, Doctor, Specialties 
     // Patient: Get logged-in patient info
     // Doctor: Search and display all doctors with their details
     // Specialties: Join to display doctor specialties (id, sname)
@@ -45,13 +45,13 @@
     $userid= $userfetch["pid"];
     $username=$userfetch["pname"];
     ?>
-    <!-- ========== PATIENT DASHBOARD & FEATURES - DOCTOR SEARCH SECTION START ========== -->
+    <!--  PATIENT DASHBOARD & FEATURES - DOCTOR SEARCH SECTION START  -->
     <div class="container">
         <div class="menu">
-            <table class="menu-container" border="0">
+            <table class="menu-container" >
                 <tr>
                     <td style="padding:10px" colspan="2">
-                        <table border="0" class="profile-container">
+                        <table class="profile-container">
                             <tr>
                                 <td width="30%" style="padding-left:20px" >
                                     <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
@@ -105,7 +105,7 @@
             </table>
         </div>
         <div class="dash-body">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
+            <table  width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
                 <tr >
                     <td width="13%">
                         <a href="doctors.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
@@ -153,11 +153,7 @@
                     <td width="10%">
                         <button  class="btn-label"  style="display: flex;justify-content: center;align-items: center;"><img src="../img/calendar.svg" width="100%"></button>
                     </td>
-
-
                 </tr>
-               
-                
                 <tr>
                     <td colspan="4" style="padding-top:10px;">
                         <p class="heading-main12" style="margin-left: 45px;font-size:18px;color:rgb(49, 49, 49)">All Doctors (<?php echo $list11->num_rows; ?>)</p>
@@ -180,9 +176,9 @@
                   
                 <tr>
                    <td colspan="4">
-                       <center>
+                    
                         <div class="abc scroll">
-                        <table width="93%" class="sub-table scrolldown" border="0">
+                        <table width="93%" class="sub-table scrolldown" >
                         <thead>
                         <tr>
                                 <th class="table-headin">
@@ -268,13 +264,9 @@
                             </tbody>
 
                         </table>
-                        </div>
-                        </center>
+                        </div>             
                    </td> 
-                </tr>
-                       
-                        
-                        
+                </tr>               
             </table>
         </div>
     </div>
@@ -285,6 +277,7 @@
         $action=$_GET["action"];
         if($action=='drop'){
             $nameget=$_GET["name"];
+            // drop confirmation popup start
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
@@ -304,6 +297,7 @@
             </div>
             </div>
             ';
+            // drop confirmation popup end
         }elseif($action=='view'){
             $sqlmain = "SELECT * FROM doctor WHERE docid=?";
             $stmt = $database->prepare($sqlmain);
@@ -324,6 +318,7 @@
             $spcil_name=$spcil_array["sname"];
             $nic=$row['docnic'];
             $tele=$row['doctel'];
+            // doctor details view popup start  
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
@@ -413,8 +408,10 @@
             </div>
             </div>
             ';
+            // doctor details view popup end
         }elseif($action=='session'){
             $name=$_GET["name"];
+            // session redirect confirmation popup start
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
@@ -440,6 +437,7 @@
             </div>
             </div>
             ';
+            // session redirect confirmation popup end
         }
         }elseif($action=='edit'){
             $sqlmain= "select * from doctor where docid=?";
@@ -475,6 +473,7 @@
                 );
 
             if($error_1!='4'){
+                    // edit doctor form popup start
                     echo '
                     <div id="popup1" class="overlay">
                             <div class="popup">
@@ -606,7 +605,9 @@
                     </div>
                     </div>
                     ';
+                    // edit doctor form popup end
         }else{
+            // edit success popup start
             echo '
                 <div id="popup1" class="overlay">
                         <div class="popup">
@@ -628,16 +629,14 @@
                 </div>
                 </div>
     ';
-
-
-
+            // edit success popup end
         }; 
     };
 
 ?>
 </div>
 
-    <!-- ========== PATIENT DASHBOARD & FEATURES - DOCTOR SEARCH SECTION END ========== -->
+    <!--  PATIENT DASHBOARD & FEATURES - DOCTOR SEARCH SECTION END  -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

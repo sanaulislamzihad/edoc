@@ -13,7 +13,7 @@
     <title>Create Account</title>
     <style>
         .card{animation: transitionIn-X 0.5s;}
-        /* Use Bootstrap defaults so feedback stays hidden until invalid */
+        
         .form-text {font-size: 0.875rem; color: #6c757d; margin-top: 0.25rem;}
     </style>
 </head>
@@ -64,7 +64,7 @@ $_SESSION["date"]=$date;
 
 
 if($_POST){
-    // ========== DATABASE RELATIONS USED: WebUser, Patient ==========
+    //  DATABASE RELATIONS USED: WebUser, Patient 
     // WebUser: Check if email already exists, then insert new user record
     // Patient: Insert new patient registration data (pemail, pname, ppassword, paddress, pnic, pdob, ptel)
 
@@ -82,9 +82,9 @@ if($_POST){
     $cpassword=$_POST['cpassword'];
     
     if ($newpassword==$cpassword){
-        $sqlmain= "select * from webuser where email=?;";
+        $sqlmain= "select * from webuser where email=?;";  ///email extising check database
         $stmt = $database->prepare($sqlmain);
-        $stmt->bind_param("s",$email);
+        $stmt->bind_param("s",$email); 
         $stmt->execute();
         $result = $stmt->get_result();
         if($result->num_rows==1){
@@ -120,7 +120,7 @@ if($_POST){
 ?>
 
 
-    <!-- ========== ACCOUNT CREATION FORM SECTION START ========== -->
+    <!-- ACCOUNT CREATION FORM SECTION START here-->
     <div class="d-flex justify-content-center align-items-center flex-grow-1 w-100">
         <div class="w-100" style="max-width: 600px; padding: 20px;">
             <div class="card shadow-lg">
@@ -169,8 +169,8 @@ if($_POST){
             </div>
         </div>
     </div>
-    <!-- ========== ACCOUNT CREATION FORM SECTION END ========== -->
-    <!-- ========== PATIENT DASHBOARD & FEATURES - PATIENT REGISTRATION SECTION END ========== -->
+    <!--  ACCOUNT CREATION FORM SECTION END  -->
+    <!-- PATIENT DASHBOARD & FEATURES - PATIENT REGISTRATION SECTION END -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     // Bootstrap native validation - minimal JS only for Bootstrap's built-in validation

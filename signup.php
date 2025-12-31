@@ -12,12 +12,12 @@
     <link rel="stylesheet" href="css/signup.css">
     <title>Sign Up</title>
     <style>
-        /* Keep helper text small; use Bootstrap defaults to hide feedback until invalid */
+        /* use Bootstrap defaults  */
         .form-text {font-size: 0.875rem; color: #6c757d; margin-top: 0.25rem;}
     </style>
 </head>
 <body class="d-flex flex-column" style="min-height: 100vh; padding-top: 70px;">
-    <!-- Navbar (same as index) -->
+    <!-- Navbar  -->
     <nav class="navbar navbar-expand-lg navbar-light fixed-top ">
         <div class="container">
             <a class="navbar-brand" href="index.html">
@@ -37,9 +37,9 @@
         </div>
     </nav>
     <?php
-    // ========== PATIENT DASHBOARD & FEATURES - PATIENT REGISTRATION SECTION START ==========
+    //  PATIENT DASHBOARD & FEATURES - PATIENT REGISTRATION SECTION START 
     session_start();
-    $_SESSION["user"]="";
+    $_SESSION["user"]="";          //old system data clear
     $_SESSION["usertype"]="";
     date_default_timezone_set('Asia/Dhaka');
     $_SESSION["date"]=date('Y-m-d');
@@ -52,7 +52,7 @@
             'nic'=>$_POST['nic'],
             'dob'=>$_POST['dob']
         );
-        header("location: create-account.php");
+        header("location: create-account.php"); /// data transfer to create-account.php
     }
     ?>
 
@@ -114,8 +114,8 @@
             </div>
         </div>
     </div>
-    <!-- ========== PATIENT REGISTRATION FORM SECTION END ========== -->
-    <!-- ========== PATIENT DASHBOARD & FEATURES - PATIENT REGISTRATION SECTION END ========== -->
+    <!-- PATIENT REGISTRATION FORM SECTION END  -->
+    <!--  PATIENT DASHBOARD & FEATURES - PATIENT REGISTRATION SECTION END  -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

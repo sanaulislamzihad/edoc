@@ -190,8 +190,8 @@
                                                 <td>
                                                     <div class="btn-group">
                                                         <a href="?action=edit&id='.$docid.'&error=0" class="btn btn-sm btn-outline-primary">Edit</a>
-                                                        <a href="?action=view&id='.$docid.'" class="btn btn-sm btn-outline-info">View</a>
-                                                        <a href="?action=drop&id='.$docid.'&name='.$name.'" class="btn btn-sm btn-outline-danger">Remove</a>
+                                                        <a href="?action=view&id='.$docid.'" class="btn btn-sm btn-outline-info" style="color: #0dcaf0 !important; border-color: #0dcaf0; background-image: none !important; background-repeat: no-repeat !important;">View</a>
+                                                        <a href="?action=drop&id='.$docid.'&name='.$name.'" class="btn btn-sm btn-outline-danger" style="color: #dc3545 !important; border-color: #dc3545; background-image: none !important; background-repeat: no-repeat !important;">Remove</a>
                                                     </div>
                                                 </td>
                                             </tr>';

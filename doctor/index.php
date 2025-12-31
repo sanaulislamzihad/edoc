@@ -12,18 +12,7 @@
         
     <title>Dashboard</title>
     <style>
-        .dashbord-tables,.doctor-heade{
-            animation: transitionIn-Y-over 0.5s;
-        }
-        .filter-container{
-            animation: transitionIn-Y-bottom  0.5s;
-        }
-        .sub-table,#anim{
-            animation: transitionIn-Y-bottom 0.5s;
-        }
-        .doctor-heade{
-            animation: transitionIn-Y-over 0.5s;
-        }
+        /* Animations disabled */
     </style>
     
     
@@ -113,9 +102,9 @@
         </div>
         <div class="dash-body">
             <div class="container-fluid mt-3">
-                <div class="row mb-3 align-items-center">
+                <div class="row mb-3">
                     <div class="col">
-                        <h5 class="mb-0">Dashboard</h5>
+                        <h4 class="mb-0">Dashboard</h4>
                     </div>
                     <div class="col-auto text-end">
                         <small class="text-muted d-block">Today's Date</small>
@@ -123,10 +112,11 @@
                             date_default_timezone_set('Asia/Dhaka');
                             $today = date('Y-m-d');
                             echo $today;
-                            $patientrow = $database->query("select  * from  patient;");
-                            $doctorrow = $database->query("select  * from  doctor;");
-                            $appointmentrow = $database->query("select  * from  appointment where appodate>='$today';");
-                            $schedulerow = $database->query("select  * from  schedule where scheduledate='$today';");
+                            // Get doctor-specific statistics
+                            $mypatientrow = $database->query("select distinct patient.* from patient inner join appointment on patient.pid=appointment.pid inner join schedule on appointment.scheduleid=schedule.scheduleid where schedule.docid=$userid;");
+                            $myappointmentrow = $database->query("select * from appointment inner join schedule on appointment.scheduleid=schedule.scheduleid where schedule.docid=$userid and appointment.appodate>='$today';");
+                            $myschedulerow = $database->query("select * from schedule where docid=$userid and scheduledate='$today';");
+                            $myprescriptionrow = $database->query("select * from prescriptions where doctor_id=$userid;");
                         ?></strong>
                     </div>
                     <div class="col-auto">
@@ -135,10 +125,10 @@
                 </div>
                 <div class="row mb-4">
                     <div class="col">
-                        <div class="card doctor-header">
+                        <div class="card">
                             <div class="card-body">
                                 <h3>Welcome!</h3>
-                                <h1><?php echo $username  ?>.</h1>
+                                <h1><?php echo $username; ?>.</h1>
                                 <p>Thanks for joining with us. We are always trying to get you a complete service<br>
                                 You can view your daily schedule, Reach Patients Appointment at home!<br><br>
                                 </p>
@@ -147,185 +137,57 @@
                         </div>
                     </div>
                 </div>
-                <tr>
-                    <td colspan="4">
-                        <table border="0" width="100%"">
-                            <tr>
-                                <td width="50%">
-
-                                    
-
-
-
-
-                                    <center>
-                                        <table class="filter-container" style="border: none;" border="0">
-                                            <tr>
-                                                <td colspan="4">
-                                                    <p style="font-size: 20px;font-weight:600;padding-left: 12px;">Status</p>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="width: 25%;">
-                                                    <div  class="dashboard-items"  style="padding:20px;margin:auto;width:95%;display: flex">
-                                                        <div>
-                                                                <div class="h1-dashboard">
-                                                                    <?php    echo $doctorrow->num_rows  ?>
-                                                                </div><br>
-                                                                <div class="h3-dashboard">
-                                                                    All Doctors &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                </div>
-                                                        </div>
-                                                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
-                                                    </div>
-                                                </td>
-                                                <td style="width: 25%;">
-                                                    <div  class="dashboard-items"  style="padding:20px;margin:auto;width:95%;display: flex;">
-                                                        <div>
-                                                                <div class="h1-dashboard">
-                                                                    <?php    echo $patientrow->num_rows  ?>
-                                                                </div><br>
-                                                                <div class="h3-dashboard">
-                                                                    All Patients &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                </div>
-                                                        </div>
-                                                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/patients-hover.svg');"></div>
-                                                    </div>
-                                                </td>
-                                                </tr>
-                                                <tr>
-                                                <td style="width: 25%;">
-                                                    <div  class="dashboard-items"  style="padding:20px;margin:auto;width:95%;display: flex; ">
-                                                        <div>
-                                                                <div class="h1-dashboard" >
-                                                                    <?php    echo $appointmentrow ->num_rows  ?>
-                                                                </div><br>
-                                                                <div class="h3-dashboard" >
-                                                                    NewBooking &nbsp;&nbsp;
-                                                                </div>
-                                                        </div>
-                                                                <div class="btn-icon-back dashboard-icons" style="margin-left: 0px;background-image: url('../img/icons/book-hover.svg');"></div>
-                                                    </div>
-                                                    
-                                                </td>
-
-                                                <td style="width: 25%;">
-                                                    <div  class="dashboard-items"  style="padding:20px;margin:auto;width:95%;display: flex;padding-top:21px;padding-bottom:21px;">
-                                                        <div>
-                                                                <div class="h1-dashboard">
-                                                                    <?php    echo $schedulerow ->num_rows  ?>
-                                                                </div><br>
-                                                                <div class="h3-dashboard" style="font-size: 15px">
-                                                                    Today Sessions
-                                                                </div>
-                                                        </div>
-                                                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg');"></div>
-                                                    </div>
-                                                </td>
-                                                
-                                            </tr>
-                                        </table>
-                                    </center>
-
-
-
-
-
-
-
-
-                                </td>
-                                <td>
-
-
-                            
-                                    <p id="anim" style="font-size: 20px;font-weight:600;padding-left: 40px;">Your Up Coming Sessions until Next week</p>
-                                    <center>
-                                        <div class="abc scroll" style="height: 250px;padding: 0;margin: 0;">
-                                        <table width="85%" class="sub-table scrolldown" border="0" >
-                                        <thead>
-                                            
-                                        <tr>
-                                                <th class="table-headin">
-                                                    
-                                                
-                                                Session Title
-                                                
-                                                </th>
-                                                
-                                                <th class="table-headin">
-                                                Sheduled Date
-                                                </th>
-                                                <th class="table-headin">
-                                                    
-                                                     Time
-                                                    
-                                                </th>
-                                                    
-                                                </tr>
-                                        </thead>
-                                        <tbody>
-                                        
-                                            <?php
-                                            $nextweek=date("Y-m-d",strtotime("+1 week"));
-                                            $sqlmain= "select schedule.scheduleid,schedule.title,doctor.docname,schedule.scheduledate,schedule.scheduletime,schedule.nop from schedule inner join doctor on schedule.docid=doctor.docid  where schedule.scheduledate>='$today' and schedule.scheduledate<='$nextweek' order by schedule.scheduledate desc"; 
-                                                $result= $database->query($sqlmain);
-                
-                                                if($result->num_rows==0){
-                                                    echo '<tr>
-                                                    <td colspan="4">
-                                                    <br><br><br><br>
-                                                    <center>
-                                                    <img src="../img/notfound.svg" width="25%">
-                                                    
-                                                    <br>
-                                                    <p class="heading-main12" style="margin-left: 45px;font-size:20px;color:rgb(49, 49, 49)">We  couldnt find anything related to your keywords !</p>
-                                                    <a class="non-style-link" href="schedule.php"><button  class="login-btn btn-primary-soft btn"  style="display: flex;justify-content: center;align-items: center;margin-left:20px;">&nbsp; Show all Sessions &nbsp;</font></button>
-                                                    </a>
-                                                    </center>
-                                                    <br><br><br><br>
-                                                    </td>
-                                                    </tr>';
-                                                    
-                                                }
-                                                else{
-                                                for ( $x=0; $x<$result->num_rows;$x++){
-                                                    $row=$result->fetch_assoc();
-                                                    $scheduleid=$row["scheduleid"];
-                                                    $title=$row["title"];
-                                                    $docname=$row["docname"];
-                                                    $scheduledate=$row["scheduledate"];
-                                                    $scheduletime=$row["scheduletime"];
-                                                    $nop=$row["nop"];
-                                                    echo '<tr>
-                                                        <td style="padding:20px;"> &nbsp;'.
-                                                        substr($title,0,30)
-                                                        .'</td>
-                                                        <td style="padding:20px;font-size:13px;">
-                                                        '.substr($scheduledate,0,10).'
-                                                        </td>
-                                                        <td style="text-align:center;">
-                                                            '.substr($scheduletime,0,5).'
-                                                        </td>
-
-                
-                                                       
-                                                    </tr>';
-                                                    
-                                                }
-                                            }
-                                                 
-                                            ?>
-                 
-                                            </tbody>
-                
-                                        </table>
-                                        </div>
-                                        </center>
-
-
-
-
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h5 class="mb-3">Status</h5>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="mb-0"><?php echo $mypatientrow->num_rows; ?></h2>
+                                    <p class="mb-0 text-muted">My Patients</p>
+                                </div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/patients-hover.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="mb-0"><?php echo $myappointmentrow->num_rows; ?></h2>
+                                    <p class="mb-0 text-muted">New Booking</p>
+                                </div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/book-hover.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="mb-0"><?php echo $myschedulerow->num_rows; ?></h2>
+                                    <p class="mb-0 text-muted small">Today Sessions</p>
+                                </div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h2 class="mb-0"><?php echo $myprescriptionrow->num_rows; ?></h2>
+                                    <p class="mb-0 text-muted">Prescriptions</p>
+                                </div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/book-hover.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

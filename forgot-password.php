@@ -34,7 +34,7 @@
         </div>
     </nav>
     <?php
-    // ========== AUTHENTICATION & SECURITY - PASSWORD RESET SYSTEM SECTION START ==========
+    //  AUTHENTICATION & SECURITY - PASSWORD RESET SYSTEM SECTION START 
     session_start();
     date_default_timezone_set('Asia/Dhaka');
     include("connection.php");
@@ -43,10 +43,10 @@
     $error='<div class="alert alert-info text-center" style="display:none;"></div>';
 
     if($_POST){
-        // ========== DATABASE RELATIONS USED: WebUser, Password_Reset_Tokens ==========
+        //  DATABASE RELATIONS USED: WebUser, Password_Reset_Tokens 
         // WebUser: Verify email exists in system
         // Password_Reset_Tokens: Generate and store reset token with expiration
-        // ========== PASSWORD RESET TOKEN GENERATION START ==========
+        //  PASSWORD RESET TOKEN GENERATION START 
         $email=$_POST['useremail'];
         $result= $database->query("select * from webuser where email='$email'");
         if($result->num_rows==1){
@@ -57,11 +57,11 @@
         } else {
             $error='<div class="alert alert-danger text-center">Email not found in our system.</div>';
         }
-        // ========== PASSWORD RESET TOKEN GENERATION END ==========
+        //  PASSWORD RESET TOKEN GENERATION END 
     }
     ?>
 
-    <!-- ========== PASSWORD RESET FORM SECTION START ========== -->
+    <!--  PASSWORD RESET FORM SECTION START  -->
     <div class="d-flex justify-content-center align-items-center flex-grow-1 w-100 px-3">
         <div class="w-100" style="max-width: 500px;">
             <div class="card shadow-lg">
@@ -83,8 +83,8 @@
             </div>
         </div>
     </div>
-    <!-- ========== PASSWORD RESET FORM SECTION END ========== -->
-    <!-- ========== AUTHENTICATION & SECURITY - PASSWORD RESET SYSTEM SECTION END ========== -->
+    <!--  PASSWORD RESET FORM SECTION END  -->
+    <!--  AUTHENTICATION & SECURITY - PASSWORD RESET SYSTEM SECTION END  -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

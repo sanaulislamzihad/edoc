@@ -20,6 +20,59 @@
         .sub-table{
             animation: transitionIn-Y-bottom 0.5s;
         }
+        /* Print Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .popup, .popup * {
+                visibility: visible;
+            }
+            .overlay {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .popup {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 20px !important;
+                background: white !important;
+                box-shadow: none !important;
+            }
+            .close, h2, button, .btn {
+                display: none !important;
+            }
+            .content {
+                max-height: none !important;
+                overflow: visible !important;
+            }
+            .card {
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .table {
+                border-collapse: collapse !important;
+            }
+            .table td, .table th {
+                border: 1px solid #ddd !important;
+                padding: 8px !important;
+            }
+            center {
+                text-align: left !important;
+            }
+        }
+        body.popup-open {
+            overflow: hidden;
+        }
 </style>
 </head>
 <body>
@@ -266,8 +319,8 @@
             $medicines_result = $database->query($medicines_sql);
             
             echo '
-            <div id="popup1" class="overlay">
-                    <div class="popup" style="max-height: 90vh; overflow-y: auto;">
+            <div id="popup1" class="overlay" onclick="if(event.target==this) window.location.href=\'prescriptions.php\'">
+                    <div class="popup" style="max-height: 90vh; overflow-y: auto;" onclick="event.stopPropagation();">
                     <center>
                         <h2></h2>
                         <a class="close" href="prescriptions.php">&times;</a>
@@ -337,7 +390,10 @@
                                     <label class="form-label fw-bold">Follow-up Instructions:</label>
                                     <p class="mb-0">'.($follow_up_instructions ? $follow_up_instructions : 'None').'</p>
                                 </div>
-                                <a href="prescriptions.php" class="btn btn-primary">OK</a>
+                                <div class="d-flex gap-2 justify-content-end mt-4" style="page-break-inside: avoid;">
+                                    <button onclick="window.print()" class="btn btn-success" style="display: inline-block;">🖨️ Print</button>
+                                    <a href="prescriptions.php" class="btn btn-primary" style="display: inline-block;">OK</a>
+                                </div>
                             </div>
                         </div>
                         <!-- END HERE: Bootstrap Card Section - View Prescription Details with Scrollbar -->
@@ -354,6 +410,17 @@
     <!-- START HERE: Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- END HERE: Bootstrap JS Bundle -->
+    <script>
+        // Prevent body scroll when popup is open
+        if(document.getElementById('popup1')) {
+            document.body.classList.add('popup-open');
+            document.getElementById('popup1').addEventListener('click', function(e) {
+                if(e.target === this) {
+                    document.body.classList.remove('popup-open');
+                }
+            });
+        }
+    </script>
 </body>
 </html>
 

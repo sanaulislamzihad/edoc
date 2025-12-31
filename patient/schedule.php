@@ -36,7 +36,7 @@
 
     //import database
     include("../connection.php");
-    // ========== DATABASE RELATIONS USED: Patient, Schedule, Doctor ==========
+    //  DATABASE RELATIONS USED: Patient, Schedule, Doctor 
     // Patient: Get logged-in patient info (pid, pname)
     // Schedule: Display available sessions with doctor details
     // Doctor: Join to show doctor information (docname, docemail)
@@ -56,13 +56,13 @@
     date_default_timezone_set('Asia/Dhaka');
     $today = date('Y-m-d');
     ?>
-    <!-- ========== PATIENT DASHBOARD & FEATURES - SCHEDULE VIEWING SECTION START ========== -->
+    <!--  PATIENT DASHBOARD & FEATURES - SCHEDULE VIEWING SECTION START -->
  <div class="container">
      <div class="menu">
-     <table class="menu-container" border="0">
+     <table class="menu-container" >
              <tr>
                  <td style="padding:10px" colspan="2">
-                     <table border="0" class="profile-container">
+                     <table  class="profile-container">
                          <tr>
                              <td width="30%" style="padding-left:20px" >
                                  <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
@@ -125,7 +125,7 @@
                         //print_r($_POST);
                         
                         if(!empty($_POST["search"])){
-                            /*TODO: make and understand */
+                          
                             $keyword=$_POST["search"];
                             $sqlmain= "select * from schedule inner join doctor on schedule.docid=doctor.docid where schedule.scheduledate>='$today' and (doctor.docname='$keyword' or doctor.docname like '$keyword%' or doctor.docname like '%$keyword' or doctor.docname like '%$keyword%' or schedule.title='$keyword' or schedule.title like '$keyword%' or schedule.title like '%$keyword' or schedule.title like '%$keyword%' or schedule.scheduledate like '$keyword%' or schedule.scheduledate like '%$keyword' or schedule.scheduledate like '%$keyword%' or schedule.scheduledate='$keyword' )  order by schedule.scheduledate asc";
                             //echo $sqlmain;
@@ -143,7 +143,7 @@
                 ?>
                   
         <div class="dash-body">
-            <table border="0" width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
+            <table  width="100%" style=" border-spacing: 0;margin:0;padding:0;margin-top:25px; ">
                 <tr >
                     <td width="13%" >
                     <a href="schedule.php" ><button  class="login-btn btn-primary-soft btn btn-icon-back"  style="padding-top:11px;padding-bottom:11px;margin-left:20px;width:125px"><font class="tn-in-text">Back</font></button></a>
@@ -220,17 +220,15 @@
                 
                 <tr>
                    <td colspan="4">
-                       <center>
+                     
                         <div class="abc scroll">
-                        <table width="100%" class="sub-table scrolldown" border="0" style="padding: 50px;border:none">
+                        <table width="100%" class="sub-table scrolldown"  style="padding: 50px;border:none">
                             
                         <tbody>
                         
                             <?php
 
-                                
-                                
-
+                                // schedule list rendering start
                                 if($result->num_rows==0){
                                     echo '<tr>
                                     <td colspan="4">
@@ -250,6 +248,7 @@
                                 }
                                 else{
                                     //echo $result->num_rows;
+                                // sessions grid rows start
                                 for ( $x=0; $x<($result->num_rows);$x++){
                                     echo "<tr>";
                                     for($q=0;$q<3;$q++){
@@ -290,32 +289,11 @@
 
                                     }
                                     echo "</tr>";
-                                    
-                                    
-                                    // echo '<tr>
-                                    //     <td> &nbsp;'.
-                                    //     substr($title,0,30)
-                                    //     .'</td>
-                                        
-                                    //     <td style="text-align:center;">
-                                    //         '.substr($scheduledate,0,10).' '.substr($scheduletime,0,5).'
-                                    //     </td>
-                                    //     <td style="text-align:center;">
-                                    //         '.$nop.'
-                                    //     </td>
-
-                                    //     <td>
-                                    //     <div style="display:flex;justify-content: center;">
-                                        
-                                    //     <a href="?action=view&id='.$scheduleid.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-view"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">View</font></button></a>
-                                    //    &nbsp;&nbsp;&nbsp;
-                                    //    <a href="?action=drop&id='.$scheduleid.'&name='.$title.'" class="non-style-link"><button  class="btn-primary-soft btn button-icon btn-delete"  style="padding-left: 40px;padding-top: 12px;padding-bottom: 12px;margin-top: 10px;"><font class="tn-in-text">Cancel Session</font></button></a>
-                                    //     </div>
-                                    //     </td>
-                                    // </tr>';
-                                    
+                               
                                 }
+                                // sessions grid rows end
                             }
+                                // schedule list rendering end
                                  
                             ?>
  
@@ -323,7 +301,7 @@
 
                         </table>
                         </div>
-                        </center>
+                       
                    </td> 
                 </tr>
                        
@@ -335,7 +313,7 @@
 
     </div>
 
-    <!-- ========== PATIENT DASHBOARD & FEATURES - SCHEDULE VIEWING SECTION END ========== -->
+    <!--  PATIENT DASHBOARD & FEATURES - SCHEDULE VIEWING SECTION END -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

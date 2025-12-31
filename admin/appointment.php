@@ -229,7 +229,7 @@
                                                 <td class="text-center small">'.substr($scheduledate,0,10).'<br>'.substr($scheduletime,0,5).'</td>
                                                 <td class="text-center">'.$appodate.'</td>
                                                 <td>
-                                                    <a href="?action=drop&id='.$appoid.'&name='.$pname.'&session='.$title.'&apponum='.$apponum.'" class="btn btn-sm btn-outline-danger">Cancel</a>
+                                                    <a href="?action=drop&id='.$appoid.'&name='.$pname.'&session='.$title.'&apponum='.$apponum.'" class="btn btn-sm btn-outline-danger" style="color: #dc3545 !important; border-color: #dc3545; background-image: none !important; background-repeat: no-repeat !important;">Cancel</a>
                                                 </td>
                                             </tr>';
                                         }

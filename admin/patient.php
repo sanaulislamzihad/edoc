@@ -182,7 +182,7 @@
                                                 <td>'.substr($email,0,20).'</td>
                                                 <td>'.substr($dob,0,10).'</td>
                                                 <td>
-                                                    <a href="?action=view&id='.$pid.'" class="btn btn-sm btn-outline-info">View</a>
+                                                    <a href="?action=view&id='.$pid.'" class="btn btn-sm btn-outline-info" style="color: #0dcaf0 !important; border-color: #0dcaf0; background-image: none !important; background-repeat: no-repeat !important;">View</a>
                                                 </td>
                                             </tr>';
                                         }

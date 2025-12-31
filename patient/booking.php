@@ -55,7 +55,7 @@
     date_default_timezone_set('Asia/Dhaka');
     $today = date('Y-m-d');
     ?>
-    <!-- ========== PATIENT DASHBOARD & FEATURES - APPOINTMENT BOOKING SYSTEM SECTION START ========== -->
+    <!--  PATIENT DASHBOARD & FEATURES - APPOINTMENT BOOKING SYSTEM SECTION START  -->
  <div class="container">
      <div class="menu">
      <table class="menu-container" >
@@ -114,7 +114,7 @@
             </table>
         </div>
         
-        <!-- ========== APPOINTMENT BOOKING HEADER SECTION START ========== -->
+        <!--  APPOINTMENT BOOKING HEADER SECTION START -->
         <div class="dash-body">
             <div class="container-fluid mt-3">
                 <div class="row mb-3 align-items-center">
@@ -125,7 +125,7 @@
                         <form action="schedule.php" method="post" class="d-flex gap-2">
                             <input type="search" name="search" class="form-control" placeholder="Search Doctor name or Email or Date (YYYY-MM-DD)" list="doctors">
                             <?php
-                            echo '<datalist id="doctors">';
+                            echo '<datalist id="doctors">';         /// searher for header section
                             $list11 = $database->query("select DISTINCT * from doctor;");
                             $list12 = $database->query("select DISTINCT * from schedule GROUP BY title;");
                             for ($y=0;$y<$list11->num_rows;$y++){
@@ -149,19 +149,15 @@
                         <img src="../img/calendar.svg" width="30" alt="calendar">
                     </div>
                 </div>
-                <!-- ========== APPOINTMENT BOOKING HEADER SECTION END ========== -->
-                <div class="row">
-                        
-                            <?php
-                            
-                            if(($_GET)){
-                                
-                                
-                                if(isset($_GET["id"])){
-                                    
+                <!--  APPOINTMENT BOOKING HEADER SECTION END  -->
 
+                <!--  APPOINTMENT BOOKING CONTENT SECTION START  -->
+                  
+                <div class="row">        
+                            <?php 
+                            if(($_GET))    
+                                if(isset($_GET["id"])){                          
                                     $id=$_GET["id"];
-
                                     $sqlmain= "select * from schedule inner join doctor on schedule.docid=doctor.docid where schedule.scheduleid=? order by schedule.scheduledate desc";
                                     $stmt = $database->prepare($sqlmain);
                                     $stmt->bind_param("i", $id);
@@ -185,12 +181,7 @@
                                             <input type="hidden" name="scheduleid" value="'.$scheduleid.'" >
                                             <input type="hidden" name="apponum" value="'.$apponum.'" >
                                             <input type="hidden" name="date" value="'.$today.'" >
-
-                                        
-                                    
-                                    ';
-                                     
-
+                                    '; 
                                     echo '
                                     <td style="width: 50%;" rowspan="2">
                                             <div  class="dashboard-items search-items"  >
@@ -248,25 +239,14 @@
                                             </form>
                                             </td>
                                         </tr>
-                                        '; 
-                                        
-
-
-
-
-                                }
-
-
-
-                            }
-                            
+                                        ';                   
+                                }                           
                             ?>
- 
                             </tbody>
 
                         </table>
                         </div>
-                        </center>
+                       
                    </td> 
                 </tr>
                        

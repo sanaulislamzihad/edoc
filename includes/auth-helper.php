@@ -1,6 +1,6 @@
 <?php
-// ========== AUTHENTICATION & SECURITY - HELPER FUNCTIONS SECTION START ==========
-// ========== DATABASE RELATIONS USED: Schedule, Appointment ==========
+//  AUTHENTICATION & SECURITY - HELPER FUNCTIONS SECTION START 
+//  DATABASE RELATIONS USED: Schedule, Appointment 
 // Schedule: Check schedule availability (getScheduleMaxPatients function)
 // Appointment: Check appointment overlap and booking count (checkAppointmentOverlap, getScheduleBookedCount functions)
 

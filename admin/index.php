@@ -11,9 +11,7 @@
     <link rel="stylesheet" href="../css/admin.css">
     <title>Dashboard</title>
     <style>
-        .dashbord-tables{animation: transitionIn-Y-over 0.5s;}
-        .filter-container{animation: transitionIn-Y-bottom 0.5s;}
-        .sub-table{animation: transitionIn-Y-bottom 0.5s;}
+        /* Animations disabled */
     </style>
 </head>
 <body>
@@ -139,7 +137,7 @@
                                     <h2 class="mb-0"><?php echo $doctorrow->num_rows; ?></h2>
                                     <p class="mb-0 text-muted">Doctors</p>
                                 </div>
-                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/doctors-hover.svg');"></div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/doctors-hover.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
                             </div>
                         </div>
                     </div>
@@ -150,7 +148,7 @@
                                     <h2 class="mb-0"><?php echo $patientrow->num_rows; ?></h2>
                                     <p class="mb-0 text-muted">Patients</p>
                                 </div>
-                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/patients-hover.svg');"></div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/patients-hover.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
                             </div>
                         </div>
                     </div>
@@ -161,7 +159,7 @@
                                     <h2 class="mb-0"><?php echo $appointmentrow->num_rows; ?></h2>
                                     <p class="mb-0 text-muted">NewBooking</p>
                                 </div>
-                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/book-hover.svg');"></div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/book-hover.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
                             </div>
                         </div>
                     </div>
@@ -172,109 +170,7 @@
                                     <h2 class="mb-0"><?php echo $schedulerow->num_rows; ?></h2>
                                     <p class="mb-0 text-muted small">Today Sessions</p>
                                 </div>
-                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg');"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-
-
-
-
-                <div class="row">
-                    <div class="col-md-6 mb-4">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">Upcoming Appointments until Next <?php echo date("l",strtotime("+1 week")); ?></h5>
-                                <small class="text-muted">Quick access to Upcoming Appointments until 7 days. More details in @Appointment section.</small>
-                            </div>
-                            <div class="card-body">
-                                <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
-                                    <table class="table table-sm">
-                                        <thead>
-                                            <tr>
-                                                <th class="small">Appointment #</th>
-                                                <th>Patient</th>
-                                                <th>Doctor</th>
-                                                <th>Session</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php
-                                            $nextweek=date("Y-m-d",strtotime("+1 week"));
-                                            $sqlmain= "select appointment.appoid,schedule.title,doctor.docname,patient.pname,appointment.apponum from schedule inner join appointment on schedule.scheduleid=appointment.scheduleid inner join patient on patient.pid=appointment.pid inner join doctor on schedule.docid=doctor.docid where schedule.scheduledate>='$today' and schedule.scheduledate<='$nextweek' order by schedule.scheduledate desc";
-                                            $result= $database->query($sqlmain);
-                                            if($result->num_rows==0){
-                                                echo '<tr><td colspan="4" class="text-center py-4">
-                                                    <img src="../img/notfound.svg" width="25%" class="mb-2"><br>
-                                                    <small>No appointments found</small>
-                                                </td></tr>';
-                                            } else {
-                                                for ($x=0; $x<$result->num_rows;$x++){
-                                                    $row=$result->fetch_assoc();
-                                                    echo '<tr>
-                                                        <td class="text-center fw-bold">'.$row["apponum"].'</td>
-                                                        <td>'.substr($row["pname"],0,25).'</td>
-                                                        <td>'.substr($row["docname"],0,25).'</td>
-                                                        <td>'.substr($row["title"],0,15).'</td>
-                                                    </tr>';
-                                                }
-                                            }
-                                            ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="mt-3 text-center">
-                                    <a href="appointment.php" class="btn btn-primary w-100">Show all Appointments</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">Upcoming Sessions until Next <?php echo date("l",strtotime("+1 week")); ?></h5>
-                                <small class="text-muted">Quick access to Upcoming Sessions. Add, Remove and more in @Schedule section.</small>
-                            </div>
-                            <div class="card-body">
-                                <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
-                                    <table class="table table-sm">
-                                        <thead>
-                                            <tr>
-                                                <th>Session Title</th>
-                                                <th>Doctor</th>
-                                                <th>Date & Time</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <?php
-                                            $nextweek=date("Y-m-d",strtotime("+1 week"));
-                                            $sqlmain= "select schedule.title,doctor.docname,schedule.scheduledate,schedule.scheduletime from schedule inner join doctor on schedule.docid=doctor.docid where schedule.scheduledate>='$today' and schedule.scheduledate<='$nextweek' order by schedule.scheduledate desc";
-                                            $result= $database->query($sqlmain);
-                                            if($result->num_rows==0){
-                                                echo '<tr><td colspan="3" class="text-center py-4">
-                                                    <img src="../img/notfound.svg" width="25%" class="mb-2"><br>
-                                                    <small>No sessions found</small>
-                                                </td></tr>';
-                                            } else {
-                                                for ($x=0; $x<$result->num_rows;$x++){
-                                                    $row=$result->fetch_assoc();
-                                                    echo '<tr>
-                                                        <td>'.substr($row["title"],0,30).'</td>
-                                                        <td>'.substr($row["docname"],0,20).'</td>
-                                                        <td class="text-center small">'.substr($row["scheduledate"],0,10).' '.substr($row["scheduletime"],0,5).'</td>
-                                                    </tr>';
-                                                }
-                                            }
-                                            ?>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="mt-3 text-center">
-                                    <a href="schedule.php" class="btn btn-primary w-100">Show all Sessions</a>
-                                </div>
+                                <div class="btn-icon-back dashboard-icons" style="background-image: url('../img/icons/session-iceblue.svg'); background-repeat: no-repeat; background-position: center; background-size: 40px 40px;"></div>
                             </div>
                         </div>
                     </div>

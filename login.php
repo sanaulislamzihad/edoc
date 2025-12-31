@@ -13,6 +13,7 @@
     <title>Login</title>
 </head>
 <body class="d-flex flex-column" style="min-height: 100vh; padding-top: 70px;">
+    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container ">
             <a class="navbar-brand" href="index.html">
@@ -30,6 +31,7 @@
                 </ul>
             </div>
         </div>
+        <!-- Navbar end -->
     </nav>
     <?php
 
@@ -57,7 +59,7 @@
 
 
     if($_POST){
-        // ========== DATABASE RELATIONS USED: WebUser, Patient, Doctor, Admin ==========
+        //  DATABASE RELATIONS USED: WebUser, Patient, Doctor, Admin 
         // WebUser: Check user type (p=patient, d=doctor, a=admin)
         // Patient: Verify patient credentials and update password hash
         // Doctor: Verify doctor credentials and update password hash  
@@ -66,25 +68,25 @@
         $email=$_POST['useremail'];
         $password=$_POST['userpassword'];
         
-        $error='<label for="promter" class="form-label"></label>';
-
+        $error='<label for="errors" class="form-label"></label>';
+             /// check email from webuser table
         $result= $database->query("select * from webuser where email='$email'");
         if($result->num_rows==1){
             $utype=$result->fetch_assoc()['usertype'];
             if ($utype=='p'){
-                //TODO
+                
                 $checker = $database->query("select * from patient where pemail='$email'");
                 if ($checker->num_rows==1){
                     $userdata = $checker->fetch_assoc();
                     $stored_password = $userdata['ppassword'];
                     
-                    // Check if password is hashed or plain text (for migration)
+                    // Check if password is hashed or plain text 
                     $password_valid = false;
                     if (password_verify($password, $stored_password)) {
                         // Password is hashed and matches
                         $password_valid = true;
                     } elseif ($stored_password == $password) {
-                        // Plain text password (old system) - update to hash
+                        // Plain text password old system - update to hash
                         $password_valid = true;
                         $hashed = hashPassword($password);
                         $database->query("update patient set ppassword='$hashed' where pemail='$email'");
@@ -97,25 +99,25 @@
                         
                         header('location: patient/index.php');
                     } else {
-                        $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
+                        $error='<label for="errors" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
                     }
 
                 }else{
-                    $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
+                    $error='<label for="errors" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
                 }
-
+             // check admin from admin table
             }elseif($utype=='a'){
-                //TODO
+            
                 $checker = $database->query("select * from admin where aemail='$email'");
                 if ($checker->num_rows==1){
                     $userdata = $checker->fetch_assoc();
                     $stored_password = $userdata['apassword'];
                     
-                    // Check if password is hashed or plain text (for migration)
+                    // Check if password is hashed or plain text 
                     $password_valid = false;
                     if (password_verify($password, $stored_password)) {
                         $password_valid = true;
-                    } elseif ($stored_password == $password) {
+                    } elseif ($stored_password == $password) {   //plain text password old system - update to hash
                         $password_valid = true;
                         $hashed = hashPassword($password);
                         $database->query("update admin set apassword='$hashed' where aemail='$email'");
@@ -128,26 +130,26 @@
                         
                         header('location: admin/index.php');
                     } else {
-                        $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
+                        $error='<label for="errors" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
                     }
 
                 }else{
-                    $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
+                    $error='<label for="errors" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
                 }
 
-
+            // check doctor from doctor table
             }elseif($utype=='d'){
-                //TODO
+                
                 $checker = $database->query("select * from doctor where docemail='$email'");
                 if ($checker->num_rows==1){
                     $userdata = $checker->fetch_assoc();
                     $stored_password = $userdata['docpassword'];
                     
-                    // Check if password is hashed or plain text (for migration)
+                    // Check if password is hashed or plain text
                     $password_valid = false;
                     if (password_verify($password, $stored_password)) {
                         $password_valid = true;
-                    } elseif ($stored_password == $password) {
+                    } elseif ($stored_password == $password) {   //plain text password old system - update to hash
                         $password_valid = true;
                         $hashed = hashPassword($password);
                         $database->query("update doctor set docpassword='$hashed' where docemail='$email'");
@@ -159,36 +161,26 @@
                         $_SESSION['usertype']='d';
                         header('location: doctor/index.php');
                     } else {
-                        $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
+                        $error='<label for="errors" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
                     }
 
                 }else{
-                    $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
+                    $error='<label for="errors" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">Wrong credentials: Invalid email or password</label>';
                 }
 
             }
             
         }else{
-            $error='<label for="promter" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">We cant found any acount for this email.</label>';
+            $error='<label for="errors" class="form-label" style="color:rgb(255, 62, 62);text-align:center;">We cant found any acount for this email.</label>';
         }
-
-
-
-
-
-
-        
+   
     }else{
-        $error='<label for="promter" class="form-label">&nbsp;</label>';
+        $error='<label for="errors" class="form-label">&nbsp;</label>';
     }
 
     ?>
 
-
-
-
-
-    <!-- ========== LOGIN FORM SECTION START ========== -->
+    <!--  LOGIN FORM SECTION START = -->
     <div class="d-flex justify-content-center align-items-center flex-grow-1 w-100 px-3">
         <div class="w-100" style="max-width: 500px;">
             <div class="card shadow-lg">
@@ -215,8 +207,8 @@
             </div>
         </div>
     </div>
-    <!-- ========== LOGIN FORM SECTION END ========== -->
-    <!-- ========== AUTHENTICATION & SECURITY - LOGIN SYSTEM SECTION END ========== -->
+    <!--  LOGIN FORM SECTION END -->
+    <!--  AUTHENTICATION & SECURITY - LOGIN SYSTEM SECTION END  -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

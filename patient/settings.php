@@ -46,13 +46,13 @@
     $userid= $userfetch["pid"];
     $username=$userfetch["pname"];
     ?>
-    <!-- ========== PATIENT DASHBOARD & FEATURES - PATIENT SETTINGS SECTION START ========== -->
+    <!--  PATIENT DASHBOARD & FEATURES - PATIENT SETTINGS SECTION START -->
     <div class="container">
         <div class="menu">
-            <table class="menu-container" border="0">
+            <table class="menu-container" >
                 <tr>
                     <td style="padding:10px" colspan="2">
-                        <table border="0" class="profile-container">
+                        <table  class="profile-container">
                             <tr>
                                 <td width="30%" style="padding-left:20px" >
                                     <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
@@ -105,7 +105,7 @@
                 
             </table>
         </div>
-        <!-- ========== PATIENT SETTINGS HEADER SECTION START ========== -->
+        <!--  PATIENT SETTINGS HEADER SECTION START  -->
         <div class="dash-body" style="margin-top: 15px">
             <div class="container-fluid">
                 <div class="row mb-3 align-items-center">
@@ -123,8 +123,8 @@
                         <img src="../img/calendar.svg" width="30" alt="calendar">
                     </div>
                 </div>
-                <!-- ========== PATIENT SETTINGS HEADER SECTION END ========== -->
-                <!-- ========== SETTINGS OPTIONS SECTION START ========== -->
+                <!-- PATIENT SETTINGS HEADER SECTION END  -->
+                <!--  SETTINGS OPTIONS SECTION START -->
                 <div class="row g-3">
                     <div class="col-md-4">
                         <a href="?action=edit&id=<?php echo $userid ?>&error=0" class="text-decoration-none">
@@ -157,7 +157,7 @@
                         </a>
                     </div>
                 </div>
-                <!-- ========== SETTINGS OPTIONS SECTION END ========== -->
+                <!--  SETTINGS OPTIONS SECTION END  -->
             </div>
         </div>
     </div>

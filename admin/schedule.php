@@ -232,8 +232,8 @@
                                                 <td class="text-center">'.$nop.'</td>
                                                 <td>
                                                     <div class="btn-group">
-                                                        <a href="?action=view&id='.$scheduleid.'" class="btn btn-sm btn-outline-info">View</a>
-                                                        <a href="?action=drop&id='.$scheduleid.'&name='.$title.'" class="btn btn-sm btn-outline-danger">Remove</a>
+                                                        <a href="?action=view&id='.$scheduleid.'" class="btn btn-sm btn-outline-info" style="color: #0dcaf0 !important; border-color: #0dcaf0; background-image: none !important; background-repeat: no-repeat !important;">View</a>
+                                                        <a href="?action=drop&id='.$scheduleid.'&name='.$title.'" class="btn btn-sm btn-outline-danger" style="color: #dc3545 !important; border-color: #dc3545; background-image: none !important; background-repeat: no-repeat !important;">Remove</a>
                                                     </div>
                                                 </td>
                                             </tr>';

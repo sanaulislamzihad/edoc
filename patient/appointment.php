@@ -51,7 +51,7 @@
     //echo $username;
 
 
-    // ========== DATABASE RELATIONS USED: Appointment, Schedule, Patient, Doctor, Specialties ==========
+    //  DATABASE RELATIONS USED: Appointment, Schedule, Patient, Doctor, Specialties 
     // Appointment: Get all appointments for logged-in patient (appoid, apponum, appodate, status)
     // Schedule: Join to get session details (scheduleid, title, scheduledate, scheduletime)
     // Patient: Filter by patient ID (pid)
@@ -60,20 +60,12 @@
     $sqlmain= "select appointment.appoid,schedule.scheduleid,schedule.title,doctor.docname,patient.pname,schedule.scheduledate,schedule.scheduletime,appointment.apponum,appointment.appodate from schedule inner join appointment on schedule.scheduleid=appointment.scheduleid inner join patient on patient.pid=appointment.pid inner join doctor on schedule.docid=doctor.docid  where  patient.pid=$userid ";
 
     if($_POST){
-        //print_r($_POST);
-        
-
-
-        
+        //print_r($_POST);  
         if(!empty($_POST["sheduledate"])){
             $sheduledate=$_POST["sheduledate"];
             $sqlmain.=" and schedule.scheduledate='$sheduledate' ";
         };
-
-    
-
         //echo $sqlmain;
-
     }
 
     $sqlmain.="order by appointment.appodate  asc";
@@ -81,10 +73,10 @@
     ?>
     <div class="container">
         <div class="menu">
-        <table class="menu-container" border="0">
+        <table class="menu-container" >
                 <tr>
                     <td style="padding:10px" colspan="2">
-                        <table border="0" class="profile-container">
+                        <table  class="profile-container">
                             <tr>
                                 <td width="30%" style="padding-left:20px" >
                                     <img src="../img/user.png" alt="" width="100%" style="border-radius:50%">
@@ -136,7 +128,7 @@
                 
             </table>
         </div>
-        <!-- ========== APPOINTMENT MANAGEMENT HEADER SECTION START ========== -->
+        <!-- APPOINTMENT MANAGEMENT HEADER SECTION START -->
         <div class="dash-body">
             <div class="container-fluid mt-3">
                 <div class="row mb-3">
@@ -159,7 +151,7 @@
                         <h6>My Bookings (<?php echo $result->num_rows; ?>)</h6>
                     </div>
                 </div>
-                <!-- ========== APPOINTMENT FILTER SECTION START ========== -->
+                <!--  APPOINTMENT FILTER SECTION START-->
                 <div class="row mb-3">
                     <div class="col">
                         <form action="" method="post" class="row g-3 align-items-end">
@@ -173,10 +165,10 @@
                         </form>
                     </div>
                 </div>
-                <!-- ========== APPOINTMENT FILTER SECTION END ========== -->
-                <!-- ========== APPOINTMENT MANAGEMENT HEADER SECTION END ========== -->
+                <!--  APPOINTMENT FILTER SECTION END  -->
+                <!--  APPOINTMENT MANAGEMENT HEADER SECTION END  -->
                 
-                <!-- ========== APPOINTMENT CARDS DISPLAY SECTION START ========== -->
+                <!-- APPOINTMENT CARDS DISPLAY SECTION START  -->
                 <div class="row">
                     <?php
                     if($result->num_rows==0){
@@ -187,7 +179,7 @@
                         </div>';
                     } else {
                         for ($x=0; $x<$result->num_rows;$x++){
-                            $row=$result->fetch_assoc();
+                            $row=$result->fetch_assoc();  //এক এক করে row fetch করা associative array হিসেবে
                             if (!isset($row)) break;
                             $scheduleid=$row["scheduleid"];
                             $title=$row["title"];
@@ -219,7 +211,7 @@
                     }
                     ?>
                 </div>
-                <!-- ========== APPOINTMENT CARDS DISPLAY SECTION END ========== -->
+                <!-- APPOINTMENT CARDS DISPLAY SECTION END  -->
             </div>
         </div>
     </div>
@@ -229,7 +221,7 @@
         $id=$_GET["id"];
         $action=$_GET["action"];
         if($action=='booking-added'){
-            
+            // booking-added popup start
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
@@ -248,10 +240,12 @@
             </div>
             </div>
             ';
+            // booking-added popup end
         }elseif($action=='drop'){
             $title=$_GET["title"];
             $docname=$_GET["doc"];
             
+            // drop (cancel appointment) confirmation popup start
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
@@ -272,6 +266,7 @@
             </div>
             </div>
             '; 
+            // drop (cancel appointment) confirmation popup end
         }elseif($action=='view'){
             $sqlmain= "select * from doctor where docid=?";
             $stmt = $database->prepare($sqlmain);
@@ -292,6 +287,7 @@
             $spcil_name=$spcil_array["sname"];
             $nic=$row['docnic'];
             $tele=$row['doctel'];
+            // doctor details view popup start
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
@@ -381,6 +377,7 @@
             </div>
             </div>
             ';  
+            // doctor details view popup end
         }elseif($action=='reschedule'){
             $appoid = $_GET['id'];
             $current_scheduleid = $_GET['scheduleid'] ?? null;
@@ -414,6 +411,7 @@
                     }
                 }
                 
+                // reschedule form popup start
                 echo '
                 <div id="popup1" class="overlay">
                         <div class="popup">
@@ -484,8 +482,10 @@
                 </div>
                 </div>
                 ';
+                // reschedule form popup end
             }
         }elseif($action=='rescheduled'){
+            // rescheduled success popup start
             echo '
             <div id="popup1" class="overlay">
                     <div class="popup">
@@ -504,11 +504,12 @@
             </div>
             </div>
             ';
+            // rescheduled success popup end
     }
 }
 
         ?>
-    <!-- ========== PATIENT DASHBOARD & FEATURES - APPOINTMENT MANAGEMENT SECTION END ========== -->
+    <!--PATIENT DASHBOARD & FEATURES - APPOINTMENT MANAGEMENT SECTION END  -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
